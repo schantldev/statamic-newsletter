@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'general'                               => 'Abonnenten',
+    'general'                               => 'Newsletter',
     'create'                                => 'Erstellen',
     'edit'                                  => 'Bearbeiten',
     'delete'                                => 'Löschen',
