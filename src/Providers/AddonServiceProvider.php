@@ -2,6 +2,7 @@
 
 namespace SchantlDev\Newsletter\Providers;
 
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Schema;
 use SchantlDev\Newsletter\Newsletter;
 use Statamic\Facades\CP\Nav;
@@ -18,6 +19,13 @@ class AddonServiceProvider extends ServiceProvider
         // ignore
     ];
 
+    /**
+     * Blueprint Provider
+     *
+     * @var BlueprintProvider
+     */
+    private $blueprint_provider;
+
     public function register(): void
     {
         // Automatically apply the package configuration
@@ -33,6 +41,9 @@ class AddonServiceProvider extends ServiceProvider
     {
         parent::boot();
 
+        $this->blueprint_provider = App::make(BlueprintProvider::class);
+        $this->blueprint_provider->ensureExists();
+
         $this->enableForeignKeyConstraints();
 
         $this->loadViewsFrom(__DIR__ . '/../../resources/views', 'newsletter');
@@ -46,11 +57,12 @@ class AddonServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__ . '/../../config/config.php' => config_path('newsletter.php'),
             ], 'newsletter-config');
-
+            
             // Resources
-            // $this->publishes([
-            //     __DIR__ . '/../../public/css' => public_path('vendor/newsletter/css'),
-            // ], 'newsletter-resources');
+            $this->publishes([
+                __DIR__ . '/../../resources/blueprints/newsletter.yaml' => resource_path('blueprints/newsletter_mask.yaml'),
+            ], 'newsletter-resources');
+            
 
             // $this->publishes([
             //     __DIR__ . '/../../public/js' => public_path('vendor/newsletter/js'),
