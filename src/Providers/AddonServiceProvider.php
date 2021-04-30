@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Schema;
 use SchantlDev\Newsletter\Contracts\NewsletterRepository as NewsletterRepositoryContract;
 use SchantlDev\Newsletter\Newsletter;
+use SchantlDev\Newsletter\Policies\NewsletterPolicy;
+use SchantlDev\Newsletter\Policies\SubscriberPolicy;
 use SchantlDev\Newsletter\Stache\NewsletterRepository;
 use SchantlDev\Newsletter\Stache\NewsletterStore;
 use Statamic\Facades\CP\Nav;
@@ -21,7 +23,8 @@ class AddonServiceProvider extends ServiceProvider
     ];
 
     protected $policies = [
-        // ignore
+        \SchantlDev\Newsletter\Data\Newsletter::class => NewsletterPolicy::class,
+        \SchantlDev\Newsletter\Models\Subscriber::class => SubscriberPolicy::class,
     ];
 
     /**
