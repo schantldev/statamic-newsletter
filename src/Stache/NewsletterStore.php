@@ -26,6 +26,7 @@ class NewsletterStore extends BasicStore
             ->id($id)
             ->subject(array_pull($data, 'subject'))
             ->receipients(array_pull($data, 'receipients'))
+            ->sent(array_pull($data, 'sent'))
             ->builder(array_pull($data, 'builder'))
             ->initialPath($path);
 

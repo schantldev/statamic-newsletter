@@ -4,10 +4,15 @@ namespace SchantlDev\Newsletter\Providers;
 
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Schema;
+use SchantlDev\Newsletter\Contracts\NewsletterRepository as NewsletterRepositoryContract;
 use SchantlDev\Newsletter\Newsletter;
+use SchantlDev\Newsletter\Stache\NewsletterRepository;
+use SchantlDev\Newsletter\Stache\NewsletterStore;
 use Statamic\Facades\CP\Nav;
 use Statamic\Facades\Permission;
 use Statamic\Providers\AddonServiceProvider as ServiceProvider;
+use Statamic\Stache\Stache;
+use Statamic\Statamic;
 
 class AddonServiceProvider extends ServiceProvider
 {
@@ -34,6 +39,11 @@ class AddonServiceProvider extends ServiceProvider
         // Register the main class to use with the facade
         $this->app->singleton('statamic-newsletter', function () {
             return new Newsletter;
+        });
+
+        // Register the repository
+        $this->app->singleton(NewsletterRepositoryContract::class, function () {
+            return new NewsletterRepository($this->app['stache']);
         });
     }
 
@@ -73,6 +83,13 @@ class AddonServiceProvider extends ServiceProvider
                 __DIR__ . '/../../resources/lang' => resource_path('lang/vendor/newsletter'),
             ], 'newsletter-lang');
         }
+
+        Statamic::booted(function () {
+            // boot store
+            $newsletter_store = new NewsletterStore();
+            $newsletter_store->directory(base_path('content/newsletters'));
+            app(Stache::class)->registerStore($newsletter_store);
+        });
     }
 
     protected function bootPermissions(): void

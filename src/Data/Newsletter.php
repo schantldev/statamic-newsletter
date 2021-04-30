@@ -15,10 +15,10 @@ class Newsletter
     protected $id;
 
     /** @var Illuminate\Support\Carbon|null */
-    protected $sent;
+    public $sent;
 
     /** @var int|null */
-    protected $receipients;
+    public $receipients;
 
     /** @var string */
     public $subject;
