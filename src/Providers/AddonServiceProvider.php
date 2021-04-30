@@ -22,6 +22,10 @@ class AddonServiceProvider extends ServiceProvider
         'cp' => __DIR__ . '/../../routes/cp.php'
     ];
 
+    protected $scripts = [
+        __DIR__ . '/../../public/js/newsletter.js',
+    ];
+
     protected $policies = [
         \SchantlDev\Newsletter\Data\Newsletter::class => NewsletterPolicy::class,
         \SchantlDev\Newsletter\Models\Subscriber::class => SubscriberPolicy::class,

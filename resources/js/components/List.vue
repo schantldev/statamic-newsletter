@@ -1,0 +1,48 @@
+<template>
+    <data-list :columns="columns" :sort="false" :rows="rows">
+        <div class="card p-0" slot-scope="{ filteredRows: rows }">
+            <data-list-table :rows="rows">
+                <template slot="cell-id" slot-scope="{ row: collection }">
+                    <a :href="collection.show_route">{{ collection.id }}</a>
+                </template>
+                <template slot="actions" slot-scope="{ row: collection, index }">
+                    <dropdown-list>
+                        <dropdown-item v-if="collection.show_route" :text="__('Show')" :redirect="collection.show_route" />
+                        <dropdown-item v-if="collection.edit_route" :text="__('Edit')" :redirect="collection.edit_route" />
+                        <dropdown-item
+                            v-if="collection.delete_route"
+                            :text="__('Delete')"
+                            class="warning"
+                            v-on:click="confirmDeleteRow(collection.id, index)" />
+                    </dropdown-list>
+                    <confirmation-modal
+                        v-if="deletingRow !== false"
+                        :title="deletingModalTitle"
+                        :bodyText="__('newsletter::misc.delete_text')"
+                        :buttonText="__('Delete')"
+                        :danger="true"
+                        @confirm="deleteRow(collection.delete_route)"
+                        @cancel="cancelDeleteRow">
+                    </confirmation-modal>
+                </template>
+            </data-list-table>
+        </div>
+    </data-list>
+</template>
+
+<script>
+    import DeleteModel from '../DeleteModel.js'
+
+    export default {
+        mixins: [DeleteModel],
+        props: [
+            'initial-rows',
+            'columns',
+        ],
+        data() {
+            return {
+                rows: this.initialRows
+            }
+        }
+    }
+</script>
