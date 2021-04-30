@@ -31,13 +31,6 @@ class AddonServiceProvider extends ServiceProvider
         \SchantlDev\Newsletter\Models\Subscriber::class => SubscriberPolicy::class,
     ];
 
-    /**
-     * Blueprint Provider
-     *
-     * @var BlueprintProvider
-     */
-    private $blueprint_provider;
-
     public function register(): void
     {
         // Automatically apply the package configuration
@@ -58,8 +51,8 @@ class AddonServiceProvider extends ServiceProvider
     {
         parent::boot();
 
-        $this->blueprint_provider = App::make(BlueprintProvider::class);
-        $this->blueprint_provider->ensureExists();
+        $blueprint_provider = App::make(BlueprintProvider::class);
+        $blueprint_provider->ensureExists();
 
         $this->enableForeignKeyConstraints();
 
@@ -79,11 +72,6 @@ class AddonServiceProvider extends ServiceProvider
             $this->publishes([
                 __DIR__ . '/../../resources/blueprints/newsletter.yaml' => resource_path('blueprints/newsletter_mask.yaml'),
             ], 'newsletter-resources');
-            
-
-            // $this->publishes([
-            //     __DIR__ . '/../../public/js' => public_path('vendor/newsletter/js'),
-            // ], 'newsletter-resources');
 
             // Lang
             $this->publishes([
