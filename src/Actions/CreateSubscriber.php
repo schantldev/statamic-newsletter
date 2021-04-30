@@ -29,7 +29,7 @@ class CreateSubscriber
             }
         } catch (QueryException $e) {
             $errorCode = $e->errorInfo[1];
-            if($errorCode == 1062){
+            if ($errorCode == 1062) {
                 throw new DuplicateEntryException();
             }
         }
