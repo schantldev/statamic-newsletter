@@ -28,6 +28,14 @@ class CreateSubscriber
                 (new SendDoubleOptIn($subscriber))->execute();
             }
         } catch (QueryException $e) {
+            // if the subscriber unsubscribed, just send a new confirmation mail for reactivation
+            if ($subscriber = Subscriber::where('email', $this->data['email'])->first()) {
+                if ($subscriber->active == false) {
+                    (new SendDoubleOptIn($subscriber))->execute();
+                    return;
+                }
+            }
+
             $errorCode = $e->errorInfo[1];
             if ($errorCode == 1062) {
                 throw new DuplicateEntryException();

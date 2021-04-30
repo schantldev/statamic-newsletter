@@ -9,11 +9,18 @@ class Subscriber extends Model
 {
     use SoftDeletes;
 
-    public $fillable  = [
+    public $fillable = [
         'email',
         'security_token',
         'site_handle',
         'tester'
+    ];
+
+    protected $appends = [
+        'active_human_readable',
+        'tester_human_readable',
+        'edit_route',
+        'delete_route',
     ];
 
     public function getEditRouteAttribute()
@@ -31,10 +38,28 @@ class Subscriber extends Model
     {
         if (auth()->user()) {
             if (auth()->user()->can('delete subscriber')) {
-                return '/newsletter/subscribers';
+                return route('statamic.cp.newsletter.subscribers.destroy', $this->id);
             }
         }
 
         return null;
+    }
+
+    public function getActiveHumanReadableAttribute()
+    {
+        return $this->active ? __('newsletter::misc.yes') : __('newsletter::misc.no');
+    }
+
+    public function getTesterHumanReadableAttribute()
+    {
+        return $this->tester ? __('newsletter::misc.yes') : __('newsletter::misc.no');
+    }
+
+    public function deactivationLink()
+    {
+        return route('newsletter.subscriber_deactivation', [
+            'email' => $this->email,
+            'token' => $this->security_token,
+        ]);
     }
 }

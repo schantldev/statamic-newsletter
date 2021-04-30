@@ -3,9 +3,9 @@
 namespace SchantlDev\Newsletter\Http\Controllers;
 
 use Exception;
-use Illuminate\Database\QueryException;
 use SchantlDev\Newsletter\Actions\ActivateSubscriber;
 use SchantlDev\Newsletter\Actions\CreateSubscriber;
+use SchantlDev\Newsletter\Actions\DeactivateSubscriber;
 use SchantlDev\Newsletter\Actions\DeleteSubscriber;
 use SchantlDev\Newsletter\Actions\UpdateSubscriber;
 use SchantlDev\Newsletter\Exceptions\DuplicateEntryException;
@@ -69,6 +69,31 @@ class SubscribersController
 
             (new ActivateSubscriber($subscriber))->execute();
             return redirect($translations->get('double_opt_in_activation_site'));
+        } catch (Exception $e) {
+            info($e->getMessage());
+            return response($e->getMessage(), 428);
+        }
+    }
+
+    public function deactivate()
+    {
+        try {
+            $subscriber = Subscriber::where('email', request('email'))->where('security_token', request('token'))->first();
+            
+            if ($subscriber == null) {
+                return response('invalid', 404);
+            }
+
+            $translations = collect(GlobalSet::findByHandle('newsletter')->in('de')->toAugmentedArray())
+            ->map(function ($value) {
+                if ($value instanceof Value) {
+                    return $value->value();
+                }
+                return $value;
+            });
+
+            (new DeactivateSubscriber($subscriber))->execute();
+            return redirect($translations->get('deactivation_site'));
         } catch (Exception $e) {
             info($e->getMessage());
             return response($e->getMessage(), 428);
