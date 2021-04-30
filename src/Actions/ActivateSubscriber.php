@@ -2,7 +2,6 @@
 
 namespace SchantlDev\Newsletter\Actions;
 
-use Exception;
 use SchantlDev\Newsletter\Models\Subscriber;
 
 class ActivateSubscriber
