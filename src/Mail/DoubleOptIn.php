@@ -33,7 +33,7 @@ class DoubleOptIn extends Mailable
                 return $value;
             });
 
-        $this->activation_link = route('newsletter::subscriber_activation', [
+        $this->activation_link = route('newsletter.subscriber_activation', [
             'email' => $this->subscriber->email,
             'token' => $this->subscriber->security_token
         ]);
