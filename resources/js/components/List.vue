@@ -31,10 +31,10 @@
 </template>
 
 <script>
-    import DeleteModel from '../DeleteModel.js'
+    import DeleteModal from '../DeleteModal.js';
 
     export default {
-        mixins: [DeleteModel],
+        mixins: [DeleteModal],
         props: [
             'initial-rows',
             'columns',
