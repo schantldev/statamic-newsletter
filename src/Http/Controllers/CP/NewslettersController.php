@@ -26,7 +26,7 @@ class NewslettersController extends CpController
             }
 
             if (auth()->user()->can('delete newsletter')) {
-                $newsletter->delete_route = route('statamic.cp.newsletter.newsletters.destroy', $newsletter->id());
+                $newsletter->delete_route = 'newsletter/newsletters'; // base route for deletion, id will be set by Vue
             }
 
             return $newsletter;
