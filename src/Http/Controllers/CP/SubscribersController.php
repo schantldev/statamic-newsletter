@@ -16,7 +16,13 @@ class SubscribersController extends CpController
     {
         $this->authorize('index', Subscriber::class);
 
-        $subscribers = Subscriber::orderBy('email')->paginate(50);
+        if (request('s')) {
+            $subscribers = Subscriber::orderBy('email')
+                ->where('email', 'LIKE', '%' . request('s') . '%')
+                ->paginate(50);
+        } else {
+            $subscribers = Subscriber::orderBy('email')->paginate(50);
+        }
 
         return view('newsletter::cp.subscribers.index', [
             'subscribers' => $subscribers,

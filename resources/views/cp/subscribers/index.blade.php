@@ -10,6 +10,15 @@
     </a>
 </div>
 
+<form class="flex space-x-2 pb-1">
+    <div class="input-group w-full">
+        <input name="s" placeholder="{{ __('Search') }}" value="{{ request('s') }}" class="input-text">
+    </div>
+    <button type="submit" class="px-4 btn-primary">
+        {{ __('Search') }}
+    </button>
+</form>
+
 @unless($subscribers->isEmpty())
 
 <list :initial-rows="{{ json_encode($subscribers->items()) }}" :columns="{{ json_encode($columns) }}">
