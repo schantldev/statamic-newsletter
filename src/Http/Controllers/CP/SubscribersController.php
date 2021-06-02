@@ -16,7 +16,7 @@ class SubscribersController extends CpController
     {
         $this->authorize('index', Subscriber::class);
 
-        $subscribers = Subscriber::orderBy('email')->get();
+        $subscribers = Subscriber::orderBy('email')->paginate(50);
 
         return view('newsletter::cp.subscribers.index', [
             'subscribers' => $subscribers,

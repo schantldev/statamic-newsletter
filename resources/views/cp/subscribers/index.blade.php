@@ -5,13 +5,17 @@
 
 <div class="flex mb-3">
     <h1 class="flex-1">{{ __('newsletter::subscriber.general') }}</h1>
-    <a href="{{ cp_route('newsletter.subscribers.create') }}" class="btn-primary">{{ __('newsletter::subscriber.create') }}</a>
+    <a href="{{ cp_route('newsletter.subscribers.create') }}" class="btn-primary">
+        {{ __('newsletter::subscriber.create') }}
+    </a>
 </div>
 
 @unless($subscribers->isEmpty())
 
-<list :initial-rows="{{ json_encode($subscribers) }}" :columns="{{ json_encode($columns) }}" :endpoints="{}">
+<list :initial-rows="{{ json_encode($subscribers->items()) }}" :columns="{{ json_encode($columns) }}">
 </list>
+
+{{ $subscribers->links('newsletter::cp.pagination') }}
 
 @else
 
