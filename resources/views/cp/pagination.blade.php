@@ -14,7 +14,7 @@
             @foreach ($elements as $element)
                 {{-- "Three Dots" Separator --}}
                 @if (is_string($element))
-                <li class="flex bg-white h-full items-center px-1">
+                <li class="flex bg-white h-full items-center px-1 border-r">
                     <span aria-disabled="true">
                         {{ $element }}
                     </span>
