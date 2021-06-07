@@ -13,12 +13,12 @@
                             v-if="collection.delete_route"
                             :text="__('Delete')"
                             class="warning"
-                            v-on:click="confirmDeleteRow(collection.id, index)" />
+                            v-on:click="confirmDeleteRow(collection.id, index);" />
                     </dropdown-list>
                     <confirmation-modal
-                        v-if="deletingRow !== false"
-                        :title="deletingModalTitle"
-                        :bodyText="__('newsletter::misc.delete_text')"
+                        v-if="deletingRow.index === index"
+                        :title="__('Delete')"
+                        :bodyText="__('Are you sure?')"
                         :buttonText="__('Delete')"
                         :danger="true"
                         @confirm="deleteRow(collection.delete_route)"
@@ -42,6 +42,11 @@
         data() {
             return {
                 rows: this.initialRows
+            }
+        }, 
+        methods: {
+            log: function(log) {
+                console.log(log);
             }
         }
     }

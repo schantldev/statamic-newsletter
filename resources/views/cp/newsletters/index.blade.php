@@ -10,8 +10,8 @@
 
 @unless($newsletters->isEmpty())
 
-<list :initial-rows="{{ json_encode($newsletters) }}" :columns="{{ json_encode($columns) }}" :endpoints="{}">
-</list>
+<newsletter-listing :initial-rows="{{ json_encode($newsletters) }}" :columns="{{ json_encode($columns) }}" :endpoints="{}">
+</newsletter-listing >
 
 @else 
 

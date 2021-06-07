@@ -38,7 +38,7 @@ class Subscriber extends Model
     {
         if (auth()->user()) {
             if (auth()->user()->can('delete subscriber')) {
-                return route('statamic.cp.newsletter.subscribers.destroy', $this->id);
+                return 'newsletter/subscribers'; // base delete row, Vue will complete the route with the id
             }
         }
 

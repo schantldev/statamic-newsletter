@@ -21,8 +21,8 @@
 
 @unless($subscribers->isEmpty())
 
-<list :initial-rows="{{ json_encode($subscribers->items()) }}" :columns="{{ json_encode($columns) }}">
-</list>
+<newsletter-listing  :initial-rows="{{ json_encode($subscribers->items()) }}" :columns="{{ json_encode($columns) }}">
+</newsletter-listing >
 
 {{ $subscribers->links('newsletter::cp.pagination') }}
 

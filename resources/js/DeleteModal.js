@@ -7,7 +7,7 @@ export default {
 
     computed: {
         deletingModalTitle() {
-            return this.deletingModalTitleFromRowKey('title');
+            return '';
         }
     },
 
