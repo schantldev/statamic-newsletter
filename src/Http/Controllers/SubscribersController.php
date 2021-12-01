@@ -59,7 +59,7 @@ class SubscribersController
                 return response('invalid', 404);
             }
 
-            $translations = collect(GlobalSet::findByHandle('newsletter')->in('de')->toAugmentedArray())
+            $translations = collect(GlobalSet::findByHandle('newsletter')->in($subscriber->site_handle)->toAugmentedArray())
             ->map(function ($value) {
                 if ($value instanceof Value) {
                     return $value->value();
@@ -84,7 +84,7 @@ class SubscribersController
                 return response('invalid', 404);
             }
 
-            $translations = collect(GlobalSet::findByHandle('newsletter')->in('de')->toAugmentedArray())
+            $translations = collect(GlobalSet::findByHandle('newsletter')->in($subscriber->site_handle)->toAugmentedArray())
             ->map(function ($value) {
                 if ($value instanceof Value) {
                     return $value->value();

@@ -29,7 +29,7 @@ class Newsletter extends Mailable
         $this->newsletter = $newsletter;
         $this->subscriber = $subscriber;
 
-        $this->translations = collect(GlobalSet::findByHandle('newsletter')->in('de')->toAugmentedArray())
+        $this->translations = collect(GlobalSet::findByHandle('newsletter')->in($this->subscriber->site_handle)->toAugmentedArray())
             ->map(function ($value) {
                 if ($value instanceof Value) {
                     $value = $value->value();

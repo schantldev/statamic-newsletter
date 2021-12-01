@@ -7,6 +7,7 @@ use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use SchantlDev\Newsletter\Data\Newsletter;
 use Statamic\Facades\GlobalSet;
+use Statamic\Facades\Site;
 use Statamic\Fields\Value;
 
 class TestMail extends Mailable
@@ -27,7 +28,7 @@ class TestMail extends Mailable
         $this->newsletter = $newsletter;
         $this->email = $email;
 
-        $this->translations = collect(GlobalSet::findByHandle('newsletter')->in('de')->toAugmentedArray())
+        $this->translations = collect(GlobalSet::findByHandle('newsletter')->in(Site::default()->handle())->toAugmentedArray())
             ->map(function ($value) {
                 if ($value instanceof Value) {
                     return $value->value();
