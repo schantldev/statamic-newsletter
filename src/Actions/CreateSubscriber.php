@@ -30,9 +30,12 @@ class CreateSubscriber
         } catch (QueryException $e) {
             // if the subscriber unsubscribed, just send a new confirmation mail for reactivation
             if ($subscriber = Subscriber::where('email', $this->data['email'])->first()) {
-                if ($subscriber->active == false) {
+                if ($subscriber->active == false && config('newsletter.double_opt_in', false)) {
                     (new SendDoubleOptIn($subscriber))->execute();
                     return;
+                } else {
+                    $subscriber->active = true;
+                    $subscriber->save();
                 }
             }
 
