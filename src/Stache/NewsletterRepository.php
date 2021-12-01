@@ -7,14 +7,13 @@ use SchantlDev\Newsletter\Contracts\NewsletterRepository as RepositoryContract;
 use SchantlDev\Newsletter\Data\Newsletter;
 use Statamic\Data\DataCollection;
 use Statamic\Stache\Stache;
+use Statamic\Stache\Stores\Store;
 
 class NewsletterRepository implements RepositoryContract
 {
-    /** @var \Statamic\Stache\Stache */
-    protected $stache;
+    protected Stache $stache;
 
-    /** @var \Statamic\Stache\Stores\Store */
-    protected $store;
+    protected Store $store;
 
     public function __construct(Stache $stache)
     {
