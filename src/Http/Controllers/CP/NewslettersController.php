@@ -8,7 +8,7 @@ use SchantlDev\Newsletter\Actions\SendNewsletter;
 use SchantlDev\Newsletter\Actions\SendTestMail;
 use SchantlDev\Newsletter\Actions\SendTestMails;
 use SchantlDev\Newsletter\Data\Newsletter;
-use SchantlDev\Newsletter\Facades\Newsletter as FacadesNewsletter;
+use SchantlDev\Newsletter\Facades\Newsletter as NewsletterFacade;
 use SchantlDev\Newsletter\Models\Subscriber;
 use SchantlDev\Newsletter\Providers\BlueprintProvider;
 use Statamic\CP\Column;
@@ -20,13 +20,17 @@ class NewslettersController extends CpController
     {
         $this->authorize('index', Subscriber::class);
 
-        $newsletters = FacadesNewsletter::all()->map(function ($newsletter) {
+        $newsletters = NewsletterFacade::all()->map(function ($newsletter) {
             if (auth()->user()->can('create/edit newsletter')) {
                 $newsletter->edit_route = route('statamic.cp.newsletter.newsletters.edit', $newsletter->id());
             }
 
             if (auth()->user()->can('delete newsletter')) {
                 $newsletter->delete_route = 'newsletter/newsletters'; // base route for deletion, id will be set by Vue
+            }
+
+            if ($newsletter->sent() != null) {
+                $newsletter->sent_human = Carbon::parse($newsletter->sent)->format(config('statamic.system.date_format').' H:i');
             }
 
             return $newsletter;
@@ -36,7 +40,7 @@ class NewslettersController extends CpController
             'newsletters' => $newsletters,
             'columns' => [
                 Column::make('subject')->label(__('newsletter::newsletter.subject')),
-                Column::make('sent')->label(__('newsletter::newsletter.sent')),
+                Column::make('sent_human')->label(__('newsletter::newsletter.sent')),
                 Column::make('receipients')->label(__('newsletter::newsletter.receipients')),
             ],
         ]);
@@ -77,7 +81,7 @@ class NewslettersController extends CpController
 
     public function edit($newsletter)
     {
-        $newsletter = FacadesNewsletter::find($newsletter);
+        $newsletter = NewsletterFacade::find($newsletter);
         $this->authorize('edit', $newsletter);
 
         $values = $newsletter->data();
@@ -95,7 +99,7 @@ class NewslettersController extends CpController
 
     public function update($newsletter)
     {
-        $newsletter = FacadesNewsletter::find($newsletter);
+        $newsletter = NewsletterFacade::find($newsletter);
         $this->authorize('update', $newsletter);
 
         $blueprint_provider = App::make(BlueprintProvider::class);
@@ -111,31 +115,31 @@ class NewslettersController extends CpController
         $newsletter->save();
     }
 
-    public function destroy(Newsletter $newsletter)
+    public function destroy($id)
     {
+        $newsletter = NewsletterFacade::find($id);
         $this->authorize('delete', $newsletter);
-
         $newsletter->delete();
     }
 
     public function sendTest()
     {
         $email = request('email');
-        $newsletter = FacadesNewsletter::find(request('newsletter'));
+        $newsletter = NewsletterFacade::find(request('newsletter'));
 
         (new SendTestMail($newsletter, $email))->execute();
     }
 
     public function sendTests()
     {
-        $newsletter = FacadesNewsletter::find(request('newsletter'));
+        $newsletter = NewsletterFacade::find(request('newsletter'));
 
         (new SendTestMails($newsletter))->execute();
     }
 
     public function send()
     {
-        $newsletter = FacadesNewsletter::find(request('newsletter'));
+        $newsletter = NewsletterFacade::find(request('newsletter'));
         if (request('date') == null) {
             $newsletter->sent(now());
         } else {
