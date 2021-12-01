@@ -5,15 +5,27 @@
                 <template slot="cell-id" slot-scope="{ row: collection }">
                     <a :href="collection.show_route">{{ collection.id }}</a>
                 </template>
-                <template slot="actions" slot-scope="{ row: collection, index }">
+                <template
+                    slot="actions"
+                    slot-scope="{ row: collection, index }"
+                >
                     <dropdown-list>
-                        <dropdown-item v-if="collection.show_route" :text="__('Show')" :redirect="collection.show_route" />
-                        <dropdown-item v-if="collection.edit_route" :text="__('Edit')" :redirect="collection.edit_route" />
+                        <dropdown-item
+                            v-if="collection.show_route"
+                            :text="__('Show')"
+                            :redirect="collection.show_route"
+                        />
+                        <dropdown-item
+                            v-if="collection.edit_route"
+                            :text="__('Edit')"
+                            :redirect="collection.edit_route"
+                        />
                         <dropdown-item
                             v-if="collection.delete_route"
                             :text="__('Delete')"
                             class="warning"
-                            v-on:click="confirmDeleteRow(collection.id, index);" />
+                            v-on:click="confirmDeleteRow(collection.id, index)"
+                        />
                     </dropdown-list>
                     <confirmation-modal
                         v-if="deletingRow.index === index"
@@ -22,7 +34,8 @@
                         :buttonText="__('Delete')"
                         :danger="true"
                         @confirm="deleteRow(collection.delete_route)"
-                        @cancel="cancelDeleteRow">
+                        @cancel="cancelDeleteRow"
+                    >
                     </confirmation-modal>
                 </template>
             </data-list-table>
@@ -31,23 +44,15 @@
 </template>
 
 <script>
-    import DeleteModal from '../DeleteModal.js';
+import DeleteModal from "../DeleteModal.js";
 
-    export default {
-        mixins: [DeleteModal],
-        props: [
-            'initial-rows',
-            'columns',
-        ],
-        data() {
-            return {
-                rows: this.initialRows
-            }
-        }, 
-        methods: {
-            log: function(log) {
-                console.log(log);
-            }
-        }
-    }
+export default {
+    mixins: [DeleteModal],
+    props: ["initial-rows", "columns"],
+    data() {
+        return {
+            rows: this.initialRows,
+        };
+    },
+};
 </script>
