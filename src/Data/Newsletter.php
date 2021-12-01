@@ -12,7 +12,7 @@ class Newsletter
     use FluentlyGetsAndSets, ExistsAsFile, TracksQueriedColumns;
 
     /** @var string|int|null */
-    protected $id;
+    public $id;
 
     /** @var Illuminate\Support\Carbon|null */
     public $sent;
