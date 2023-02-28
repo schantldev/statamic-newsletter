@@ -20,7 +20,7 @@
             v-if="!sendingStatus && !sent"
             class="flex justify-center bg-grey-20 space-x-2 p-3"
         >
-            <date-fieldtype v-model="sending_date" :config="date_config" class="w-80" />
+            <date-fieldtype v-model="sending_date" :config="date_config" />
             <button
                 v-on:click="sendModal = true"
                 v-text="actionSend"
@@ -63,7 +63,7 @@ export default {
         return {
             email: this.currentUserEmail,
             sent: false,
-            sending_date: null,
+            sending_date: '',
             sendModal: false,
 
             date_config: {

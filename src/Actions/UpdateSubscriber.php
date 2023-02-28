@@ -19,6 +19,7 @@ class UpdateSubscriber
     public function execute()
     {
         $this->subscriber->fill($this->data);
+        $this->subscriber->active = $this->data['active'];
         $this->subscriber->save();
     }
 }
