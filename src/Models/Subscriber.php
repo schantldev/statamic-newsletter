@@ -13,7 +13,8 @@ class Subscriber extends Model
         'email',
         'security_token',
         'site_handle',
-        'tester'
+        'tester',
+        'active'
     ];
 
     protected $appends = [

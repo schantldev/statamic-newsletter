@@ -9,22 +9,25 @@ use SchantlDev\Newsletter\Models\Subscriber;
 
 class CreateSubscriber
 {
-    private $data;
+    private array $data;
+    private bool $manual;
 
-    public function __construct($data)
+    public function __construct($data, $manual = false)
     {
         $this->data = $data;
+        $this->manual = $manual;
     }
 
     public function execute()
     {
         try {
+            $manualActive = $this->manual ? $this->data['active'] : false;
             $subscriber = Subscriber::create(array_merge($this->data, [
                 'security_token' => Str::random(12),
-                'active' => !config('newsletter.double_opt_in', false)
+                'active' => ($manualActive || !config('newsletter.double_opt_in', false))
             ]));
 
-            if (config('newsletter.double_opt_in', false)) {
+            if (config('newsletter.double_opt_in', false) && $this->manual == false) {
                 (new SendDoubleOptIn($subscriber))->execute();
             }
         } catch (QueryException $e) {

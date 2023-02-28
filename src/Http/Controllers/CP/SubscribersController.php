@@ -58,7 +58,7 @@ class SubscribersController extends CpController
         $fields->validate();
         $values = $fields->process()->values();
 
-        (new CreateSubscriber($values->toArray()))->execute();
+        (new CreateSubscriber($values->toArray(), manual: true))->execute();
 
         return redirect(cp_route('newsletter.subscribers.index'));
     }
