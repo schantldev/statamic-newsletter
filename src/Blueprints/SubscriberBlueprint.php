@@ -24,10 +24,12 @@ class SubscriberBlueprint extends Blueprint
                         [
                             'handle' => 'site_handle',
                             'field'  => [
-                                'type'         => 'text',
+                                'type'         => 'sites',
+                                'mode'          => 'select',
+                                'max_items'          => 1,
                                 'width'         => '50',
                                 'display'      => __('newsletter::subscriber.site_handle'),
-                                'validate'      => 'required|min:2',
+                                'validate'      => 'required',
                             ],
                         ],
                         [
