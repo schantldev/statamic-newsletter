@@ -2,6 +2,8 @@
 
 return [
     'general'                               => 'Newsletter',
+    'model_name_plural'                     => 'Newsletter',
+    'model_name'                            => 'Newsletter',
     'create'                                => 'Erstellen',
     'edit'                                  => 'Bearbeiten',
     'delete'                                => 'Löschen',

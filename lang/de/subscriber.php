@@ -1,7 +1,8 @@
 <?php
 
 return [
-    'general'                               => 'Abonnenten',
+    'model_name_plural'                     => 'Abonnenten',
+    'model_name'                            => 'Abonnent',
     'create'                                => 'Erstellen',
     'edit'                                  => 'Bearbeiten',
     'delete'                                => 'Löschen',
@@ -10,4 +11,6 @@ return [
     'tester'                                => 'Test-Abonnent',
     'active'                                => 'Aktiv',
     'no_subscribers'                        => 'Keine Abonnenten',
+    'subscribed_since'                      => 'Abonniert seit',
+    'unsubscribed_at'                       => 'Deabonniert am',
 ];

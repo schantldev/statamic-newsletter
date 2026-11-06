@@ -1,26 +1,15 @@
 {
-  "name": "schantldev/newsletter",
-  "type": "statamic-addon",
-  "require-dev": {
-    "statamic/cms": "^3.3",
-    "php": "^8.0 || ^8.1 || ^8.2",
-    "mockery/mockery": "^1.4.4",
-    "nunomaduro/collision": "^6.1",
-    "phpunit/phpunit": "^9.5.10",
-    "orchestra/testbench": "^7.0",
-    "jasonmccreary/laravel-test-assertions": "^2.1"
-  },
-  "description": "Newsletters made easy.",
-  "homepage": "https://schantl.io",
+  "name": "schantldev/statamic-newsletter",
+  "description": "Newsletter sending made easy - all within Statamic.",
   "license": "proprietary",
-  "authors": [
-    {
-      "name": "Schantl Webdevelopment & Services",
-      "email": "office@schantl.io",
-      "homepage": "https://schantl.io",
-      "role": "Developer"
-    }
-  ],
+  "require-dev": {
+    "statamic/cms": "^6.0",
+    "php": "^8.3",
+    "mockery/mockery": "^1.5",
+    "nunomaduro/collision": "^8.9",
+    "pestphp/pest": "^5.3",
+    "orchestra/testbench": "^11.0"
+  },
   "autoload": {
     "psr-4": {
       "SchantlDev\\Newsletter\\": "src"
@@ -28,13 +17,14 @@
   },
   "autoload-dev": {
     "psr-4": {
-      "SchantlDev\\Newsletter\\Tests\\": "tests"
+      "Tests\\": "tests"
     }
   },
   "extra": {
     "statamic": {
       "name": "Newsletter",
-      "description": "Newsletters made easy."
+      "slug": "newsletter",
+      "description": "Newsletter sending made easy - all within Statamic."
     },
     "laravel": {
       "providers": [
@@ -44,7 +34,8 @@
   },
   "config": {
     "allow-plugins": {
-      "pixelfear/composer-dist-plugin": true
+      "pixelfear/composer-dist-plugin": true,
+      "pestphp/pest-plugin": true
     }
   }
 }

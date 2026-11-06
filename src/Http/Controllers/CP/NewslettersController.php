@@ -2,6 +2,7 @@
 
 namespace SchantlDev\Newsletter\Http\Controllers\CP;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\App;
 use SchantlDev\Newsletter\Actions\SendNewsletter;
@@ -10,7 +11,7 @@ use SchantlDev\Newsletter\Actions\SendTestMails;
 use SchantlDev\Newsletter\Data\Newsletter;
 use SchantlDev\Newsletter\Facades\Newsletter as NewsletterFacade;
 use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Providers\BlueprintProvider;
+use SchantlDev\Newsletter\Resources\SubscriberResource;
 use Statamic\CP\Column;
 use Statamic\Http\Controllers\CP\CpController;
 
@@ -34,7 +35,7 @@ class NewslettersController extends CpController
             }
 
             return $newsletter;
-        });
+        })->reverse();
 
         return view('newsletter::cp.newsletters.index', [
             'newsletters' => $newsletters,
@@ -48,76 +49,26 @@ class NewslettersController extends CpController
 
     public function create()
     {
-        $this->authorize('create', Newsletter::class);
 
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
-        $fields    = $blueprint->fields()->preProcess();
-
-        return view('newsletter::cp.newsletters.create', [
-            'blueprint' => $blueprint->toPublishArray(),
-            'values'    => $fields->values(),
-            'meta'      => $fields->meta(),
-        ]);
     }
 
     public function store()
     {
-        $this->authorize('store', Newsletter::class);
 
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
-        $fields = $blueprint->fields()->addValues(request()->all());
-        $fields->validate();
-        $values = collect($fields->process()->values());
-
-        $newsletter = new Newsletter();
-        $values->each(function ($value, $key) use (&$newsletter) {
-            $newsletter->$key = $value;
-        });
-
-        $newsletter->save();
     }
 
-    public function edit($newsletter)
+    public function edit(Newsletter $newsletter)
     {
-        $newsletter = NewsletterFacade::find($newsletter);
-        $this->authorize('edit', $newsletter);
 
-        $values = $newsletter->data();
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
-        $fields = $blueprint->fields()->addValues($values)->preProcess();
-
-        return view('newsletter::cp.newsletters.edit', [
-            'newsletter'    => $newsletter,
-            'blueprint'     => $blueprint->toPublishArray(),
-            'values'        => $fields->values(),
-            'meta'          => $fields->meta(),
-        ]);
     }
 
-    public function update($newsletter)
+    public function update(Newsletter $newsletter)
     {
-        $newsletter = NewsletterFacade::find($newsletter);
-        $this->authorize('update', $newsletter);
 
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
-        $fields = $blueprint->fields()->addValues(request()->all());
-        $fields->validate();
-        $values = collect($fields->process()->values());
-
-        $values->each(function ($value, $key) use ($newsletter) {
-            $newsletter->$key($value);
-        });
-
-        $newsletter->save();
     }
 
-    public function destroy($id)
+    public function destroy(Newsletter $newsletter)
     {
-        $newsletter = NewsletterFacade::find($id);
         $this->authorize('delete', $newsletter);
         $newsletter->delete();
     }
@@ -130,7 +81,7 @@ class NewslettersController extends CpController
         (new SendTestMail($newsletter, $email))->execute();
     }
 
-    public function sendTests()
+    public function sendToTestSubscribers()
     {
         $newsletter = NewsletterFacade::find(request('newsletter'));
 

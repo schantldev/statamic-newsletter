@@ -54,6 +54,7 @@ sections:
                   handle: image
                   field:
                     mode: grid
+                    container: assets
                     restrict: false
                     allow_uploads: true
                     max_files: 1

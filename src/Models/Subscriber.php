@@ -4,6 +4,7 @@ namespace SchantlDev\Newsletter\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use StatamicRadPack\Runway\Traits\HasRunwayResource;
 
 class Subscriber extends Model
 {

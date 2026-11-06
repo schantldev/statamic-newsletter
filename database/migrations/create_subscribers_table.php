@@ -4,14 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateSubscribersTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('subscribers', function (Blueprint $table) {
             $table->id();
@@ -20,6 +18,7 @@ class CreateSubscribersTable extends Migration
             $table->string('site_handle');
             $table->boolean('tester')->default(false);
             $table->boolean('active')->default(false);
+            $table->json('data');
             $table->timestamps();
             $table->softDeletes();
         });
@@ -27,11 +26,9 @@ class CreateSubscribersTable extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('subscribers');
     }
-}
+};

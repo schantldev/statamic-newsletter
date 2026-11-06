@@ -13,7 +13,7 @@ use SchantlDev\Newsletter\Models\Subscriber;
 use Statamic\Facades\GlobalSet;
 use Statamic\Fields\Value;
 
-class SubscribersController
+class SubscriptionController
 {
     public function store()
     {
