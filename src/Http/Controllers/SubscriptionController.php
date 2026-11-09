@@ -5,7 +5,7 @@ namespace SchantlDev\Newsletter\Http\Controllers;
 use Exception;
 use SchantlDev\Newsletter\Actions\ActivateSubscriber;
 use SchantlDev\Newsletter\Actions\CreateSubscriber;
-use SchantlDev\Newsletter\Actions\DeactivateSubscriber;
+use SchantlDev\Newsletter\Actions\Unsubscribe;
 use SchantlDev\Newsletter\Actions\DeleteSubscriber;
 use SchantlDev\Newsletter\Actions\UpdateSubscriber;
 use SchantlDev\Newsletter\Exceptions\DuplicateEntryException;
@@ -92,7 +92,7 @@ class SubscriptionController
                 return $value;
             });
 
-            (new DeactivateSubscriber($subscriber))->execute();
+            (new Unsubscribe($subscriber))->execute();
             return redirect($translations->get('deactivation_site'));
         } catch (Exception $e) {
             info($e->getMessage());

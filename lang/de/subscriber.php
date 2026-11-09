@@ -3,8 +3,8 @@
 return [
     'model_name_plural'                     => 'Abonnenten',
     'model_name'                            => 'Abonnent',
-    'create'                                => 'Erstellen',
-    'edit'                                  => 'Bearbeiten',
+    'create'                                => 'Erstelle Abonnent',
+    'edit'                                  => 'Bearbeite Abonnent :email',
     'delete'                                => 'Löschen',
     'email'                                 => 'E-Mail',
     'site_handle'                           => 'Sprache/Lokalität',

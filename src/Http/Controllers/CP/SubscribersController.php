@@ -2,13 +2,15 @@
 
 namespace SchantlDev\Newsletter\Http\Controllers\CP;
 
+use Illuminate\Http\Response;
 use Inertia\Inertia;
 use SchantlDev\Newsletter\Actions\CreateSubscriber;
-use SchantlDev\Newsletter\Actions\DeleteSubscriber;
 use SchantlDev\Newsletter\Actions\UpdateSubscriber;
 use SchantlDev\Newsletter\Blueprints\SubscriberBlueprint;
+use SchantlDev\Newsletter\Exceptions\SubscriberAlreadyExists;
 use SchantlDev\Newsletter\Models\Subscriber;
 use SchantlDev\Newsletter\Resources\SubscribersCollection;
+use Statamic\Facades\CP\Toast;
 use Statamic\Facades\Scope;
 use Statamic\Http\Controllers\CP\CpController;
 use Statamic\Http\Requests\FilteredRequest;
@@ -65,10 +67,12 @@ class SubscribersController extends CpController
         $blueprint = SubscriberBlueprint::make();
         $fields = $blueprint->fields()->preProcess();
 
-        return view('newsletter::cp.subscribers.create', [
+        return Inertia::render('newsletter::Subscribers/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
-            'values'    => $fields->values(),
-            'meta'      => $fields->meta(),
+            'initialValues' => $fields->values(),
+            'initialMeta' => $fields->meta(),
+            'isCreating' => true,
+            'submitUrl' => cp_route('subscribers.store')
         ]);
     }
 
@@ -81,24 +85,33 @@ class SubscribersController extends CpController
         $fields->validate();
         $values = $fields->process()->values();
 
-        (new CreateSubscriber($values->toArray(), manual: true))->execute();
+        try {
+            $createSubscriber = new CreateSubscriber();
+            $createSubscriber($values->toArray(), manualCreation: true);
+            Toast::success(__('Saved'));
 
-        return redirect(cp_route('newsletter.subscribers.index'));
+            return redirect(cp_route('newsletter.subscribers.index'));
+        } catch (SubscriberAlreadyExists $e) {
+            return response([
+                'message' => 'Subscriber already exists',
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
     public function edit(Subscriber $subscriber)
     {
         $this->authorize('edit', $subscriber);
 
-        $values    = $subscriber->toArray();
-        $blueprint = SubscriberBlueprint::make();
-        $fields    = $blueprint->fields()->addValues($values)->preProcess();
+        $values = $subscriber->toArray();
 
-        return view('newsletter::cp.subscribers.edit', [
-            'subscriber'    => $subscriber,
-            'blueprint'     => $blueprint->toPublishArray(),
-            'values'        => $fields->values(),
-            'meta'          => $fields->meta(),
+        $blueprint = SubscriberBlueprint::make();
+        $fields = $blueprint->fields()->addValues($values)->preProcess();
+
+        return Inertia::render('newsletter::Subscribers/Publish', [
+            'blueprint' => $blueprint->toPublishArray(),
+            'initialValues' => $fields->values(),
+            'initialMeta' => $fields->meta(),
+            'submitUrl' => cp_route('subscribers.update', $subscriber->id)
         ]);
     }
 
@@ -107,17 +120,21 @@ class SubscribersController extends CpController
         $this->authorize('update', $subscriber);
 
         $blueprint = SubscriberBlueprint::make();
-        $fields    = $blueprint->fields()->addValues(request()->all());
+        $fields = $blueprint->fields()->addValues(request()->all());
         $fields->validate();
         $values = $fields->process()->values();
 
-        (new UpdateSubscriber($subscriber, $values->toArray()))->execute();
-    }
+        try {
+            $updateSubscriber = new UpdateSubscriber();
+            $updateSubscriber($subscriber, $values->toArray());
 
-    public function destroy(Subscriber $subscriber)
-    {
-        $this->authorize('delete', $subscriber);
-
-        (new DeleteSubscriber($subscriber))->execute();
+            return response([
+                'message' => __('Saved')
+            ], Response::HTTP_OK);
+        } catch (\Exception $e) {
+            return response([
+                'message' => __('Something went wrong')
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 }

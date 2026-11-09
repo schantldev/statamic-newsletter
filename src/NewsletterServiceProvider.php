@@ -115,7 +115,7 @@ class NewsletterServiceProvider extends AddonServiceProvider
     private function bootCpRoutes(): static
     {
         Statamic::pushCpRoutes(function () {
-            Route::resource('newsletter/subscribers', SubscribersCPController::class)->except('show');
+            Route::resource('newsletter/subscribers', SubscribersCPController::class)->except('show', 'destroy');
             Route::get('newsletter/subscribers/json', [SubscribersCPController::class, 'json'])->name('newsletter.subscribers_endpoint');
             Route::post('newsletter/subscribers/actions', [SubscribersActionController::class, 'run'])->name('newsletter.subscriber_actions');
             Route::post('newsletter/subscribers/actions/list', [SubscribersActionController::class, 'bulkActions']);
@@ -135,7 +135,7 @@ class NewsletterServiceProvider extends AddonServiceProvider
             $navItem = $nav->item(__('newsletter::newsletter.general'));
             $navItem->section('Tools');
             $navItem->route('subscribers.index');
-            $navItem->icon('drawer-file');
+            $navItem->icon('mail-inbox-content');
             $navItem->can('show newsletters');
             $navItem->children([
                 $nav->item(__('newsletter::newsletter.model_name_plural'))

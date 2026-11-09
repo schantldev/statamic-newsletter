@@ -3,8 +3,8 @@
 return [
     'model_name_plural'                     => 'Subscribers',
     'model_name'                            => 'Subscriber',
-    'create'                                => 'Create',
-    'edit'                                  => 'Edit',
+    'create'                                => 'Create subscriber',
+    'edit'                                  => 'Edit subscriber :email',
     'delete'                                => 'Delete',
     'email'                                 => 'Email',
     'site_handle'                           => 'Language/Locality',

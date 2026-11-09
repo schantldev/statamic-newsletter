@@ -39,14 +39,6 @@ class SubscriberBlueprint extends Blueprint
                 'sidebar' => [
                     'fields' => [
                         [
-                            'handle' => 'tester',
-                            'field'  => [
-                                'type' => 'toggle',
-                                'display' => __('newsletter::subscriber.tester'),
-                                'listable' => true,
-                            ],
-                        ],
-                        [
                             'handle' => 'active',
                             'field'  => [
                                 'type' => 'toggle',
@@ -55,10 +47,18 @@ class SubscriberBlueprint extends Blueprint
                             ],
                         ],
                         [
+                            'handle' => 'tester',
+                            'field'  => [
+                                'type' => 'toggle',
+                                'display' => __('newsletter::subscriber.tester'),
+                                'listable' => true,
+                            ],
+                        ],
+                        [
                             'handle' => 'created_at',
                             'field'  => [
                                 'type' => 'date',
-                                'readonly' => 'true',
+                                'visibility' => 'read_only',
                                 'display'  => __('newsletter::subscriber.subscribed_since'),
                                 'listable' => 'hidden',
                             ],
@@ -67,7 +67,7 @@ class SubscriberBlueprint extends Blueprint
                             'handle' => 'deleted_at',
                             'field'  => [
                                 'type' => 'date',
-                                'readonly' => 'true',
+                                'visibility' => 'read_only',
                                 'display'  => __('newsletter::subscriber.unsubscribed_at'),
                                 'listable' => 'hidden',
                             ],

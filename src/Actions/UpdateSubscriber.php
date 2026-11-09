@@ -2,24 +2,14 @@
 
 namespace SchantlDev\Newsletter\Actions;
 
-use Exception;
 use SchantlDev\Newsletter\Models\Subscriber;
 
 class UpdateSubscriber
 {
-    private $subscriber;
-    private $data;
 
-    public function __construct(Subscriber $subscriber, $data)
+    public function __invoke(Subscriber $subscriber, array $data): void
     {
-        $this->subscriber = $subscriber;
-        $this->data = $data;
-    }
-
-    public function execute()
-    {
-        $this->subscriber->fill($this->data);
-        $this->subscriber->active = $this->data['active'];
-        $this->subscriber->save();
+        $subscriber->fill($data);
+        $subscriber->save();
     }
 }
