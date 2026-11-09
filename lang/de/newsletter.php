@@ -14,7 +14,6 @@ return [
     'success_send_test'                     => 'Test E-Mail wurde verschickt.',
     'success_send_tests'                    => 'Test E-Mails wurden zum Verand gereiht.',
     'success_send'                          => 'Newsletter wurde zur gewählten Zeit zum Versand gereiht.',
-    'send'                                  => 'Senden',
     'no_newsletters'                        => 'Keine Newsletter vorhanden',
     'subject'                               => 'Betreff',
     'sent'                                  => 'Versendet',
