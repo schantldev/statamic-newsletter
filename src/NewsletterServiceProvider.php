@@ -3,6 +3,7 @@
 namespace SchantlDev\Newsletter;
 
 use Illuminate\Support\Facades\Route;
+use SchantlDev\Newsletter\Blueprints\SettingsBlueprint;
 use SchantlDev\Newsletter\Contracts\NewsletterRepository as NewsletterRepositoryContract;
 use SchantlDev\Newsletter\CpActions\Delete;
 use SchantlDev\Newsletter\Http\Controllers\CP\NewslettersController;
@@ -55,7 +56,7 @@ class NewsletterServiceProvider extends AddonServiceProvider
         $this
             ->bootPermissions()
             ->bootCpRoutes()
-            ->createNavigation();
+            ->bootNavigation();
 
         ActiveSubscribersFilter::register();
 
@@ -83,27 +84,27 @@ class NewsletterServiceProvider extends AddonServiceProvider
     {
         $this->app->booted(function () {
             Permission::group('newsletter_general', __('newsletter::permissions.general'), function () {
-                Permission::register('show newsletters', function ($permission) {
+                Permission::register('view newsletters', function ($permission) {
                     $permission
-                        ->label(__('newsletter::permissions.show_newsletters'))
+                        ->label(__('newsletter::addon.permission_view_newsletters'))
                         ->children([
                             Permission::make('create/edit newsletter')
-                                ->label(__('newsletter::permissions.create_edit_newsletter')),
+                                ->label(__('newsletter::addon.permission_create_edit_newsletter')),
                             Permission::make('delete newsletter')
-                                ->label(__('newsletter::permissions.delete_newsletter')),
+                                ->label(__('newsletter::addon.permission_delete_newsletter')),
                         ]);
                 });
 
-                Permission::register('show subscribers', function ($permission) {
+                Permission::register('view subscribers', function ($permission) {
                     $permission
-                        ->label(__('newsletter::permissions.show_subscribers'))
+                        ->label(__('newsletter::addon.permission_view_subscribers'))
                         ->children([
                             Permission::make('create subscriber')
-                                ->label(__('newsletter::permissions.create_subscriber')),
+                                ->label(__('newsletter::addon.permission_create_subscriber')),
                             Permission::make('edit subscriber')
-                                ->label(__('newsletter::permissions.edit_subscriber')),
+                                ->label(__('newsletter::addon.permission_edit_subscriber')),
                             Permission::make('delete subscriber')
-                                ->label(__('newsletter::permissions.delete_subscriber')),
+                                ->label(__('newsletter::addon.permission_delete_subscriber')),
                         ]);
                 });
             });
@@ -129,23 +130,32 @@ class NewsletterServiceProvider extends AddonServiceProvider
         return $this;
     }
 
-    private function createNavigation(): static
+    public function bootAddon(): void
+    {
+        $this->registerSettingsBlueprint(SettingsBlueprint::make()->contents());
+    }
+
+    private function bootNavigation(): static
     {
         Nav::extend(function (\Statamic\CP\Navigation\Nav $nav) {
             $navItem = $nav->item(__('newsletter::newsletter.general'));
             $navItem->section('Tools');
             $navItem->route('subscribers.index');
             $navItem->icon('mail-inbox-content');
-            $navItem->can('show newsletters');
+            $navItem->can('view newsletters');
             $navItem->children([
                 $nav->item(__('newsletter::newsletter.model_name_plural'))
                     ->route('newsletters.index')
-                    ->can('show newsletters'),
+                    ->can('view newsletters'),
                 $nav->item(__('newsletter::subscriber.model_name_plural'))
                     ->route('subscribers.index')
-                    ->can('show subscribers'),
+                    ->can('view subscribers'),
+                $nav->item(__('Settings'))
+                    ->route('addons.settings.edit', $this->getAddon()->slug())
+                    ->can('edit schantldev/statamic-newsletter settings'),
             ]);
         });
+
         return $this;
     }
 
