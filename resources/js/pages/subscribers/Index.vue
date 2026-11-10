@@ -1,6 +1,6 @@
 <script setup>
 import { Head } from '@statamic/cms/inertia';
-import SubscriberListing from "../../components/Listing/SubscriberListing.vue";
+import SubscribersListing from "../../components/Listing/SubscribersListing.vue";
 
 defineProps({
     endpoint: String,
@@ -14,7 +14,7 @@ defineProps({
 <template>
     <Head :title="[__('newsletter::subscriber.model_name_plural')]" />
 
-    <SubscriberListing
+    <SubscribersListing
         :endpoint="endpoint"
         :columns="columns"
         :filters="filters"
