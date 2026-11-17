@@ -7,9 +7,10 @@ use SchantlDev\Newsletter\Models\Subscriber;
 class UpdateSubscriber
 {
 
-    public function __invoke(Subscriber $subscriber, array $data): void
+    public function __invoke(Subscriber $subscriber, array $data, ?array $newsletterLists): void
     {
-        $subscriber->fill($data);
-        $subscriber->save();
+        $subscriber->fill($data)->save();
+
+        if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
     }
 }

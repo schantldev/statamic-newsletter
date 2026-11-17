@@ -3,6 +3,7 @@
 namespace SchantlDev\Newsletter\Http\Controllers\CP;
 
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use SchantlDev\Newsletter\Actions\CreateSubscriber;
 use SchantlDev\Newsletter\Actions\UpdateSubscriber;
@@ -83,17 +84,20 @@ class SubscribersController extends CpController
         $blueprint = SubscriberBlueprint::make();
         $fields = $blueprint->fields()->addValues(request()->all());
         $fields->validate();
-        $values = $fields->process()->values();
+        $values = $fields->process()->values()->except('newsletter_lists')->toArray();
+
+        $newsletterLists = request('newsletter_lists');
 
         try {
             $createSubscriber = new CreateSubscriber();
-            $createSubscriber($values->toArray(), manualCreation: true);
+            $createSubscriber($values, $newsletterLists, manualCreation: true);
             Toast::success(__('Saved'));
 
             return [
                 'redirect' => cp_route('subscribers.index'),
             ];
         } catch (SubscriberAlreadyExists $e) {
+            Log::error($e);
             return response([
                 'message' => 'Subscriber already exists',
             ], Response::HTTP_INTERNAL_SERVER_ERROR);
@@ -104,7 +108,10 @@ class SubscribersController extends CpController
     {
         $this->authorize('edit', $subscriber);
 
-        $values = $subscriber->toArray();
+        $values = [
+            ...$subscriber->toArray(),
+            'newsletter_lists' => $subscriber->lists->pluck('id')
+        ];
 
         $blueprint = SubscriberBlueprint::make();
         $fields = $blueprint->fields()->addValues($values)->preProcess();
@@ -124,16 +131,19 @@ class SubscribersController extends CpController
         $blueprint = SubscriberBlueprint::make();
         $fields = $blueprint->fields()->addValues(request()->all());
         $fields->validate();
-        $values = $fields->process()->values()->toArray();
+        $values = $fields->process()->values()->except('newsletter_lists')->toArray();
+
+        $newsletterLists = request('newsletter_lists');
 
         try {
             $updateSubscriber = new UpdateSubscriber();
-            $updateSubscriber($subscriber, $values->toArray());
+            $updateSubscriber($subscriber, $values, $newsletterLists);
 
             return response([
                 'message' => __('Saved')
             ], Response::HTTP_OK);
         } catch (\Exception $e) {
+            Log::error($e);
             return response([
                 'message' => __('Something went wrong')
             ], Response::HTTP_INTERNAL_SERVER_ERROR);

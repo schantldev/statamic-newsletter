@@ -55,6 +55,14 @@ class SubscriberBlueprint extends Blueprint
                             ],
                         ],
                         [
+                            'handle' => 'newsletter_lists',
+                            'field'  => [
+                                'type' => 'newsletter_lists',
+                                'display' => __('newsletter::list.model_name_plural'),
+                                'listable' => true,
+                            ],
+                        ],
+                        [
                             'handle' => 'created_at',
                             'field'  => [
                                 'type' => 'date',

@@ -10,7 +10,7 @@ use SchantlDev\Newsletter\Models\Subscriber;
 class CreateSubscriber
 {
 
-    public function __invoke(array $data, bool $manualCreation = false): ?Subscriber
+    public function __invoke(array $data, ?array $newsletterLists, bool $manualCreation = false): ?Subscriber
     {
         try {
             $data['email'] = str($data['email'])->trim()->toString();
@@ -28,20 +28,24 @@ class CreateSubscriber
                         $subscriber->active = true;
                         $subscriber->save();
                     }
+
+                    if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
                 }
 
                 return $subscriber;
             }
 
             $activeValue = match($manualCreation) {
-                true => $data['active'],
-                false => ! config('newsletter.double_opt_in', false),
+                true => $data['active'], // when creating manually, pick whatever data is there from the blueprint
+                false => ! config('newsletter.double_opt_in', false), // otherwise follow the double opt in setting
             };
 
             $subscriber = Subscriber::create(array_merge($data, [
-                'security_token' => Str::random(12),
+                'security_token' => Str::ulid(),
                 'active' => $activeValue
             ]));
+
+            if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
 
             if (! $manualCreation && config('newsletter.double_opt_in', false)) {
                 $sendDoubleOptIn = new SendDoubleOptIn();

@@ -24,3 +24,11 @@ Statamic.booting(() => {
     Statamic.$components.register("newsletter-lists-listing", NewsletterListsListing);
     Statamic.$components.register("utm_campaign_slug-fieldtype", UtmCampaignSlug);
 });
+
+// Reuse the core checkboxes fieldtype UI for the dynamic newsletter_lists fieldtype.
+Statamic.booted(() => {
+    Statamic.$components.register(
+        "newsletter_lists-fieldtype",
+        Statamic.$components.app.component("checkboxes-fieldtype")
+    );
+});
