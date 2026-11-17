@@ -11,6 +11,10 @@ return [
     'permission_edit_subscriber'            => 'Abonnenten editieren',
     'permission_delete_subscriber'          => 'Abonennten löschen',
 
+    'permission_view_lists'                 => 'Listen anzeigen',
+    'permission_create_edit_list'           => 'Listen erstellen/editieren',
+    'permission_delete_list'                => 'Listen löschen',
+
     'settings_mail_from'                    => 'Absender E-Mail',
     'settings_mail_from_desc'               => 'Die Sender-Adresse, welche Abonennten gezeigt wird, wenn sie einen Newsletter erhalten.',
     'settings_return_path'                  => 'Return-Path E-Mail',

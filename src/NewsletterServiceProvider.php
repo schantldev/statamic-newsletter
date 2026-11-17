@@ -6,6 +6,8 @@ use Illuminate\Support\Facades\Route;
 use SchantlDev\Newsletter\Blueprints\SettingsBlueprint;
 use SchantlDev\Newsletter\CpActions\Delete;
 use SchantlDev\Newsletter\CpActions\Duplicate;
+use SchantlDev\Newsletter\Http\Controllers\CP\NewsletterListsActionController;
+use SchantlDev\Newsletter\Http\Controllers\CP\NewsletterListsController;
 use SchantlDev\Newsletter\Http\Controllers\CP\NewslettersActionController;
 use SchantlDev\Newsletter\Http\Controllers\CP\NewslettersController;
 use SchantlDev\Newsletter\Http\Controllers\CP\SubscribersActionController;
@@ -13,6 +15,8 @@ use SchantlDev\Newsletter\Http\Controllers\CP\SubscribersController as Subscribe
 use SchantlDev\Newsletter\Http\Filters\ActiveSubscribersFilter;
 use SchantlDev\Newsletter\Models\Newsletter;
 use SchantlDev\Newsletter\Models\Subscriber;
+use SchantlDev\Newsletter\Models\NewsletterList;
+use SchantlDev\Newsletter\Policies\NewsletterListPolicy;
 use SchantlDev\Newsletter\Policies\NewsletterPolicy;
 use SchantlDev\Newsletter\Policies\SubscriberPolicy;
 use Statamic\Facades\CP\Nav;
@@ -34,6 +38,7 @@ class NewsletterServiceProvider extends AddonServiceProvider
     protected $policies = [
         Newsletter::class => NewsletterPolicy::class,
         Subscriber::class => SubscriberPolicy::class,
+        NewsletterList::class => NewsletterListPolicy::class,
     ];
 
     protected $actions = [
@@ -96,6 +101,17 @@ class NewsletterServiceProvider extends AddonServiceProvider
                                 ->label(__('newsletter::addon.permission_delete_subscriber')),
                         ]);
                 });
+
+                Permission::register('view newsletter lists', function ($permission) {
+                    $permission
+                        ->label(__('newsletter::addon.permission_view_lists'))
+                        ->children([
+                            Permission::make('create/edit newsletter list')
+                                ->label(__('newsletter::addon.permission_create_edit_list')),
+                            Permission::make('delete newsletter list')
+                                ->label(__('newsletter::addon.permission_delete_list')),
+                        ]);
+                });
             });
         });
 
@@ -117,6 +133,11 @@ class NewsletterServiceProvider extends AddonServiceProvider
             Route::post('newsletter/sendTest', [NewslettersController::class, 'sendTest'])->name('send_test');
             Route::post('newsletter/sendTestToTestSubscribers', [NewslettersController::class, 'sendToTestSubscribers'])->name('send_test_subscribers');
             Route::post('newsletter/send', [NewslettersController::class, 'send'])->name('send');
+
+            Route::get('newsletter/lists/json', [NewsletterListsController::class, 'json'])->name('newsletter.lists_endpoint');
+            Route::post('newsletter/lists/actions', [NewsletterListsActionController::class, 'run'])->name('newsletter.list_actions');
+            Route::post('newsletter/lists/actions/list', [NewsletterListsActionController::class, 'bulkActions']);
+            Route::resource('newsletter/lists', NewsletterListsController::class)->except('show', 'destroy');
         });
 
         return $this;
@@ -142,6 +163,9 @@ class NewsletterServiceProvider extends AddonServiceProvider
                 $nav->item(__('newsletter::subscriber.model_name_plural'))
                     ->route('subscribers.index')
                     ->can('view subscribers'),
+                $nav->item(__('newsletter::list.model_name_plural'))
+                    ->route('lists.index')
+                    ->can('view newsletter lists'),
                 $nav->item(__('Settings'))
                     ->route('addons.settings.edit', $this->getAddon()->slug())
                     ->can('edit schantldev/statamic-newsletter settings'),

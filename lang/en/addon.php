@@ -11,6 +11,10 @@ return [
     'permission_edit_subscriber'            => 'Edit subscriber',
     'permission_delete_subscriber'          => 'Delete subscriber',
 
+    'permission_view_lists'                 => 'Show lists',
+    'permission_create_edit_list'           => 'Create/Edit lists',
+    'permission_delete_list'                => 'Delete lists',
+
     'settings_mail_from'                    => 'Mail from email',
     'settings_mail_from_desc'               => 'The sender address that is shown to subscribers when receiving a newsletter',
     'settings_return_path'                  => 'Return-Path email',
