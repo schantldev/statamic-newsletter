@@ -4,24 +4,26 @@ namespace SchantlDev\Newsletter;
 
 use Illuminate\Support\Facades\Route;
 use SchantlDev\Newsletter\Blueprints\SettingsBlueprint;
-use SchantlDev\Newsletter\Contracts\NewsletterRepository as NewsletterRepositoryContract;
 use SchantlDev\Newsletter\CpActions\Delete;
+use SchantlDev\Newsletter\CpActions\Duplicate;
+use SchantlDev\Newsletter\Http\Controllers\CP\NewslettersActionController;
 use SchantlDev\Newsletter\Http\Controllers\CP\NewslettersController;
 use SchantlDev\Newsletter\Http\Controllers\CP\SubscribersActionController;
 use SchantlDev\Newsletter\Http\Controllers\CP\SubscribersController as SubscribersCPController;
 use SchantlDev\Newsletter\Http\Filters\ActiveSubscribersFilter;
+use SchantlDev\Newsletter\Models\Newsletter;
+use SchantlDev\Newsletter\Models\Subscriber;
 use SchantlDev\Newsletter\Policies\NewsletterPolicy;
 use SchantlDev\Newsletter\Policies\SubscriberPolicy;
-use SchantlDev\Newsletter\Stache\NewsletterRepository;
-use SchantlDev\Newsletter\Stache\NewsletterStore;
 use Statamic\Facades\CP\Nav;
 use Statamic\Facades\Permission;
 use Statamic\Providers\AddonServiceProvider;
-use Statamic\Stache\Stache;
 use Statamic\Statamic;
 
 class NewsletterServiceProvider extends AddonServiceProvider
 {
+    protected $viewNamespace = 'newsletter';
+
     protected $vite = [
         'input' => [
             'resources/js/cp.js',
@@ -30,27 +32,19 @@ class NewsletterServiceProvider extends AddonServiceProvider
         'hotFile' => __DIR__.'/../resources/dist/hot',
     ];
     protected $policies = [
-        \SchantlDev\Newsletter\Data\Newsletter::class => NewsletterPolicy::class,
-        \SchantlDev\Newsletter\Models\Subscriber::class => SubscriberPolicy::class,
+        Newsletter::class => NewsletterPolicy::class,
+        Subscriber::class => SubscriberPolicy::class,
     ];
 
     protected $actions = [
         Delete::class,
+        Duplicate::class,
     ];
-
-    public function register(): void
-    {
-        // Register the repository
-        $this->app->singleton(NewsletterRepositoryContract::class, function () {
-            return new NewsletterRepository($this->app['stache']);
-        });
-    }
 
     public function boot(): void
     {
         parent::boot();
 
-        $this->loadMigrationsFrom(__DIR__.'/../../database/migrations');
         $this->loadTranslationsFrom(__DIR__.'/../lang', 'newsletter');
 
         $this
@@ -61,22 +55,17 @@ class NewsletterServiceProvider extends AddonServiceProvider
         ActiveSubscribersFilter::register();
 
         if ($this->app->runningInConsole()) {
-            // Resources
-            $this->publishes([
-                __DIR__.'/../resources/blueprints/newsletter.yaml' => resource_path('blueprints/newsletter_mask.yaml'),
-            ], 'newsletter-resources');
+            $this->publishesMigrations([
+                __DIR__.'/../database/migrations' => database_path('migrations'),
+            ], 'newsletter-migrations');
 
-            // Lang
             $this->publishes([
-                __DIR__.'/../resources/lang' => resource_path('lang/vendor/newsletter'),
+                __DIR__.'/../lang' => resource_path('lang/vendor/newsletter'),
             ], 'newsletter-lang');
         }
 
         Statamic::booted(function () {
-            // boot store
-            $newsletter_store = new NewsletterStore;
-            $newsletter_store->directory(base_path('content/newsletters'));
-            app(Stache::class)->registerStore($newsletter_store);
+            $this->bootFieldsets();
         });
     }
 
@@ -116,12 +105,15 @@ class NewsletterServiceProvider extends AddonServiceProvider
     private function bootCpRoutes(): static
     {
         Statamic::pushCpRoutes(function () {
-            Route::resource('newsletter/subscribers', SubscribersCPController::class)->except('show', 'destroy');
             Route::get('newsletter/subscribers/json', [SubscribersCPController::class, 'json'])->name('newsletter.subscribers_endpoint');
             Route::post('newsletter/subscribers/actions', [SubscribersActionController::class, 'run'])->name('newsletter.subscriber_actions');
             Route::post('newsletter/subscribers/actions/list', [SubscribersActionController::class, 'bulkActions']);
+            Route::resource('newsletter/subscribers', SubscribersCPController::class)->except('show', 'destroy');
 
-            Route::resource('/newsletter/newsletters', NewslettersController::class);
+            Route::get('newsletter/newsletters/json', [NewslettersController::class, 'json'])->name('newsletter.newsletters_endpoint');
+            Route::post('newsletter/newsletters/actions', [NewslettersActionController::class, 'run'])->name('newsletter.newsletter_actions');
+            Route::post('newsletter/newsletters/actions/list', [NewslettersActionController::class, 'bulkActions']);
+            Route::resource('/newsletter/newsletters', NewslettersController::class)->except('show', 'destroy');
             Route::post('newsletter/sendTest', [NewslettersController::class, 'sendTest'])->name('send_test');
             Route::post('newsletter/sendTestToTestSubscribers', [NewslettersController::class, 'sendToTestSubscribers'])->name('send_test_subscribers');
             Route::post('newsletter/send', [NewslettersController::class, 'send'])->name('send');
@@ -140,7 +132,7 @@ class NewsletterServiceProvider extends AddonServiceProvider
         Nav::extend(function (\Statamic\CP\Navigation\Nav $nav) {
             $navItem = $nav->item(__('newsletter::newsletter.general'));
             $navItem->section('Tools');
-            $navItem->route('subscribers.index');
+            $navItem->route('newsletters.index');
             $navItem->icon('mail-inbox-content');
             $navItem->can('view newsletters');
             $navItem->children([

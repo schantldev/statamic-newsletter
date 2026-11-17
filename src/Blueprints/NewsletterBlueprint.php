@@ -1,0 +1,99 @@
+<?php
+
+namespace SchantlDev\Newsletter\Blueprints;
+
+use Statamic\Facades\Blueprint;
+
+class NewsletterBlueprint extends Blueprint
+{
+    public static function make(): \Statamic\Fields\Blueprint
+    {
+        return Blueprint::make()->setContents([
+            'tabs' => [
+                __('newsletter::newsletter.general') => [
+                    'sections' => [
+                        'main' => [
+                            'fields' => [
+                                [
+                                    'import' => 'newsletter::newsletter_builder',
+                                ]
+                            ],
+                        ]
+                    ],
+                ],
+                __('newsletter::newsletter.sendout_settings') => [
+                    'sections' => [
+                        'main' => [
+                            'fields' => [
+                                [
+                                    'handle' => 'subject',
+                                    'field'  => [
+                                        'type' => 'text',
+                                        'width' => '100',
+                                        'display' => __('newsletter::newsletter.subject'),
+                                        'validate' => 'required',
+                                        'listable' => true,
+                                    ],
+                                ],
+                                [
+                                    'handle' => 'sendout_settings',
+                                    'field' => [
+                                        'type' => 'group',
+                                        'border' => false,
+                                        'fields' => [
+                                            [
+                                                'handle' => 'utm_source',
+                                                'field'  => [
+                                                    'type' => 'text',
+                                                    'width' => '50',
+                                                    'default' => 'newsletter',
+                                                    'display' => __('newsletter::newsletter.utm_source'),
+                                                    'instructions' => __('newsletter::newsletter.utm_source_instructions'),
+                                                    'instructions_position' => 'below',
+                                                    'validate' => 'required',
+                                                    'listable' => false,
+                                                ],
+                                            ],
+                                            [
+                                                'handle' => 'utm_campaign',
+                                                'field'  => [
+                                                    'type' => 'utm_campaign_slug',
+                                                    'from' => 'subject',
+                                                    'width' => '50',
+                                                    'display' => __('newsletter::newsletter.utm_campaign'),
+                                                    'instructions' => __('newsletter::newsletter.utm_campaign_instructions'),
+                                                    'instructions_position' => 'below',
+                                                    'validate' => '',
+                                                    'listable' => false,
+                                                ],
+                                            ],
+                                        ]
+                                    ]
+                                ],
+                                [
+                                    'handle' => 'sent_at',
+                                    'field'  => [
+                                        'type' => 'hidden',
+                                        'width' => '100',
+                                        'display' => __('newsletter::newsletter.sent'),
+                                        'time_enabled' => true,
+                                        'listable' => true,
+                                    ],
+                                ],
+                                [
+                                    'handle' => 'sendout_count',
+                                    'field'  => [
+                                        'type' => 'hidden',
+                                        'width' => '100',
+                                        'display' => __('newsletter::newsletter.sendout_count'),
+                                        'listable' => true,
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ]
+                ]
+            ]
+        ]);
+    }
+}

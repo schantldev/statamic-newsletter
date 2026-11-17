@@ -2,21 +2,14 @@
 
 namespace SchantlDev\Newsletter\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use StatamicRadPack\Runway\Traits\HasRunwayResource;
 
+#[Fillable(['email', 'security_token', 'site_handle', 'tester', 'active', 'merge'])]
 class Subscriber extends Model
 {
     use SoftDeletes;
-
-    public $fillable = [
-        'email',
-        'security_token',
-        'site_handle',
-        'tester',
-        'active'
-    ];
 
     public function deactivationLink()
     {

@@ -12,7 +12,7 @@ class SubscriberPolicy
 
     public function index(User $user)
     {
-        return $user->hasPermission('show subscribers') || $user->isSuper();
+        return $user->hasPermission('view subscribers') || $user->isSuper();
     }
 
     public function create(User $user)

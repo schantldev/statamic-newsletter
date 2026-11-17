@@ -1,10 +1,19 @@
 import SubscribersListing from "./components/Listing/SubscribersListing.vue";
+import NewslettersListing from "./components/Listing/NewslettersListing.vue";
 import SubscribersIndex from "./pages/subscribers/Index.vue";
 import SubscribersPublish from "./pages/subscribers/Publish.vue";
+import NewslettersIndex from "./pages/newsletters/Index.vue";
+import NewslettersPublish from "./pages/newsletters/Publish.vue";
+import UtmCampaignSlug from "./components/fieldtypes/UtmCampaignSlug.vue";
 
 Statamic.booting(() => {
     Statamic.$inertia.register('newsletter::Subscribers/Index', SubscribersIndex);
     Statamic.$inertia.register('newsletter::Subscribers/Publish', SubscribersPublish);
 
+    Statamic.$inertia.register('newsletter::Newsletters/Index', NewslettersIndex);
+    Statamic.$inertia.register('newsletter::Newsletters/Publish', NewslettersPublish);
+
     Statamic.$components.register("subscribers-listing", SubscribersListing);
+    Statamic.$components.register("newsletters-listing", NewslettersListing);
+    Statamic.$components.register("utm_campaign_slug-fieldtype", UtmCampaignSlug);
 });

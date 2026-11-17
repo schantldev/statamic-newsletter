@@ -6,7 +6,7 @@
 @section('content')
     <publish-form
         title="{{ __('newsletter::misc.edit') }}"
-        action="{{ cp_route('newsletter.newsletters.update', $newsletter->id()) }}"
+        action="{{ cp_route('newsletters.update', $newsletter->id()) }}"
         method="put"
         :blueprint='@json($blueprint)'
         :meta='@json($meta)'
@@ -19,9 +19,9 @@
         action-test="{{ __('newsletter::newsletter.send_test') }}"
         action-tests="{{ __('newsletter::newsletter.send_tests') }}"
         action-send="{{ __('newsletter::newsletter.send') }}"
-        test-route="{{ cp_route('newsletter.send_test') }}"
-        test-all-route="{{ cp_route('newsletter.send_tests') }}"
-        send-route="{{ cp_route('newsletter.send') }}"
+        test-route="{{ cp_route('send_test') }}"
+        test-all-route="{{ cp_route('send_test_subscribers') }}"
+        send-route="{{ cp_route('send') }}"
         success-test-sent="{{ __('newsletter::newsletter.success_send_test') }}"
         success-test-all-sent="{{ __('newsletter::newsletter.success_send_tests') }}"
         success-sent="{{ __('newsletter::newsletter.success_send') }}"

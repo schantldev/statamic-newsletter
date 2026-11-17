@@ -5,7 +5,7 @@
 
 <div class="flex mb-3">
     <h1 class="flex-1">{{ __('newsletter::newsletter.general') }}</h1>
-    <a href="{{ cp_route('newsletter.newsletters.create') }}" class="btn-primary">{{ __('newsletter::newsletter.create') }}</a>
+    <a href="{{ cp_route('newsletters.create') }}" class="btn-primary">{{ __('newsletter::newsletter.create') }}</a>
 </div>
 
 @unless($newsletters->isEmpty())

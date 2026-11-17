@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('email')->unique();
             $table->string('security_token');
-            $table->string('site_handle');
+            $table->string('site_handle')->nullable();
             $table->boolean('tester')->default(false);
             $table->boolean('active')->default(false);
-            $table->json('data');
+            $table->json('merge')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

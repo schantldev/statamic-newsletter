@@ -5,9 +5,9 @@
 
 @section('content')
     <redirect-form
-        redirect="{{ cp_route('newsletter.newsletters.index') }}"
+        redirect="{{ cp_route('newsletters.index') }}"
         title="{{ __('newsletter::misc.create') }}"
-        action="{{ cp_route('newsletter.newsletters.store') }}"
+        action="{{ cp_route('newsletters.store') }}"
         :blueprint='@json($blueprint)'
         :meta='@json($meta)'
         :values='@json($values)'
