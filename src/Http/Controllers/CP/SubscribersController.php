@@ -97,7 +97,6 @@ class SubscribersController extends CpController
                 'redirect' => cp_route('subscribers.index'),
             ];
         } catch (SubscriberAlreadyExists $e) {
-            Log::error($e);
             return response([
                 'message' => 'Subscriber already exists',
             ], Response::HTTP_INTERNAL_SERVER_ERROR);

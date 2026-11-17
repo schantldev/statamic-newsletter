@@ -6,6 +6,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Str;
 use SchantlDev\Newsletter\Exceptions\SubscriberAlreadyExists;
 use SchantlDev\Newsletter\Models\Subscriber;
+use SchantlDev\Newsletter\Newsletter;
 
 class CreateSubscriber
 {
@@ -13,6 +14,7 @@ class CreateSubscriber
     public function __invoke(array $data, ?array $newsletterLists, bool $manualCreation = false): ?Subscriber
     {
         try {
+            $doubleOptInEnabled = (bool) Newsletter::settings()->get('double_opt_in', false);
             $data['email'] = str($data['email'])->trim()->toString();
 
             /*
@@ -21,7 +23,7 @@ class CreateSubscriber
             */
             if ($manualCreation === false && $subscriber = Subscriber::where('email', )->first()) {
                 if ($subscriber->active === false) {
-                    if (config('newsletter.double_opt_in', false)) {
+                    if ($doubleOptInEnabled) {
                         $sendDoubleOptIn = new SendDoubleOptIn();
                         $sendDoubleOptIn($subscriber);
                     } else {
@@ -36,8 +38,8 @@ class CreateSubscriber
             }
 
             $activeValue = match($manualCreation) {
-                true => $data['active'], // when creating manually, pick whatever data is there from the blueprint
-                false => ! config('newsletter.double_opt_in', false), // otherwise follow the double opt in setting
+                true => $data['active'], // when creating manually, pick whatever value is there from the publish form
+                false => ! $doubleOptInEnabled, // follow the double opt-in setting
             };
 
             $subscriber = Subscriber::create(array_merge($data, [
@@ -47,7 +49,7 @@ class CreateSubscriber
 
             if ($newsletterLists) $subscriber->lists()->sync($newsletterLists);
 
-            if (! $manualCreation && config('newsletter.double_opt_in', false)) {
+            if (! $manualCreation && $doubleOptInEnabled) {
                 $sendDoubleOptIn = new SendDoubleOptIn();
                 $sendDoubleOptIn($subscriber);
             }
