@@ -1,5 +1,5 @@
 <script setup>
-import { Head } from '@statamic/cms/inertia';
+import { Head, router } from '@statamic/cms/inertia';
 import { Button, Header, PublishContainer } from '@statamic/cms/ui';
 import { Pipeline, BeforeSaveHooks, Request, AfterSaveHooks } from '@statamic/cms/save-pipeline';
 import { ref, useTemplateRef } from 'vue';
@@ -27,6 +27,10 @@ function save() {
             new AfterSaveHooks('entry'),
         ])
         .then((response) => {
+            if (response.data.redirect) {
+                router.get(response.data.redirect);
+            }
+
             Statamic.$toast.success(response.data.message);
         });
 }

@@ -90,7 +90,9 @@ class SubscribersController extends CpController
             $createSubscriber($values->toArray(), manualCreation: true);
             Toast::success(__('Saved'));
 
-            return redirect(cp_route('newsletter.subscribers.index'));
+            return [
+                'redirect' => cp_route('subscribers.index'),
+            ];
         } catch (SubscriberAlreadyExists $e) {
             return response([
                 'message' => 'Subscriber already exists',
@@ -122,7 +124,7 @@ class SubscribersController extends CpController
         $blueprint = SubscriberBlueprint::make();
         $fields = $blueprint->fields()->addValues(request()->all());
         $fields->validate();
-        $values = $fields->process()->values();
+        $values = $fields->process()->values()->toArray();
 
         try {
             $updateSubscriber = new UpdateSubscriber();
