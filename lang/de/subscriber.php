@@ -13,4 +13,5 @@ return [
     'no_subscribers'                        => 'Keine Abonnenten',
     'subscribed_since'                      => 'Abonniert seit',
     'unsubscribed_at'                       => 'Deabonniert am',
+    'already_exists'                        => 'Abonnent bereits vorhanden',
 ];

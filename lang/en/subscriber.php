@@ -13,4 +13,5 @@ return [
     'no_subscribers'                        => 'No Subscribers',
     'subscribed_since'                      => 'Subscribed since',
     'unsubscribed_at'                       => 'Unsubscribed at',
+    'already_exists'                        => 'Subscriber already exists',
 ];
