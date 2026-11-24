@@ -13,6 +13,7 @@ fields:
           sets:
             text:
               display: Text
+              icon: text-align-left
               fields:
                 -
                   handle: text
@@ -35,6 +36,7 @@ fields:
                     localizable: false
             image:
               display: Image
+              icon: image
               fields:
                 -
                   handle: image

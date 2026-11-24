@@ -2,58 +2,38 @@
 
 namespace SchantlDev\Newsletter\Mail;
 
-use Illuminate\Bus\Queueable;
-use Illuminate\Mail\Mailable;
-use Illuminate\Queue\SerializesModels;
 use SchantlDev\Newsletter\Models\Subscriber;
-use Statamic\Facades\GlobalSet;
+use SchantlDev\Newsletter\Newsletter as Addon;
+use Statamic\Facades\Fieldset;
 use Statamic\Fields\Value;
+use Statamic\Support\Arr;
 
-class DoubleOptIn extends Mailable
+class DoubleOptIn extends NewsletterMailable
 {
-    use Queueable, SerializesModels;
+    public string $activationLink;
 
-    private $subscriber;
-    private $translations;
-    private $activation_link;
+    public Value $newsletterBuilder;
 
-    /**
-     * Create a new message instance.
-     *
-     * @return void
-     */
-    public function __construct(Subscriber $subscriber)
+    public string $newsletterType = 'double_opt_in';
+
+    public function __construct(public readonly Subscriber $subscriber)
     {
-        $this->subscriber = $subscriber;
-        $this->translations = collect(GlobalSet::findByHandle('newsletter')->in($this->subscriber->site_handle)->toAugmentedArray())
-            ->map(function ($value) {
-                if ($value instanceof Value) {
-                    return $value->value();
-                }
-                return $value;
-            });
+        parent::__construct();
 
-        $this->activation_link = route('newsletter.subscriber_activation', [
+        $content = ['newsletter_builder' => Arr::get(Addon::settings()->raw(), 'double_opt_in_content.newsletter_builder', [])];
+        $fieldsetValues = Fieldset::find('newsletter::newsletter_builder')->fields()->addValues($content)->augment()->values();
+        $this->newsletterBuilder = $fieldsetValues->get('newsletter_builder');
+
+        $this->activationLink = route('newsletter.subscriber_activation', [
             'email' => $this->subscriber->email,
             'token' => $this->subscriber->security_token
         ]);
     }
 
-    /**
-     * Build the message.
-     *
-     * @return $this
-     */
-    public function build()
+    public function build(): static
     {
-        return $this->view(
-            'mail.double_opt_in',
-            [
-                'subscriber' => $this->subscriber,
-                'translations' => $this->translations,
-                'link' => $this->activation_link
-            ]
-        )->subject($this->translations->get('subject'))
-        ->to($this->subscriber->email);
+        return $this->view('newsletter::newsletter')
+            ->subject($this->settings->get('double_opt_in_subject'))
+            ->to($this->subscriber->email);
     }
 }
