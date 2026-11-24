@@ -14,4 +14,13 @@ return [
     'subscribed_since'                      => 'Subscribed since',
     'unsubscribed_at'                       => 'Unsubscribed at',
     'already_exists'                        => 'Subscriber already exists',
+
+    'subscribe_page'                        => 'Subscribe Page',
+    'subscribe_page_desc'                   => 'The page allowing people to subscribe.',
+    'subscribe_success_page'                => 'Subscribe Success Page',
+    'subscribe_success_page_desc'           => 'The page users are redirected to after subscribing.',
+    'manage_page'                           => 'Manage page',
+    'manage_page_desc'                      => 'The page that allows subscribers to manager their subscription (lists, unsubscribe).',
+    'unsubscribe_success_page'              => 'Unsubscribe Success page',
+    'unsubscribe_success_page_desc'         => 'The page users are redirected after unsubscribing.',
 ];

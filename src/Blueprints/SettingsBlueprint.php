@@ -41,6 +41,46 @@ class SettingsBlueprint extends Blueprint
                                     ],
                                 ],
                             ],
+                        ],
+                        'pages' => [
+                            'fields' => [
+                                [
+                                    'handle' => 'subscribe_page',
+                                    'field'  => [
+                                        'type' => 'entries',
+                                        'max_items' => 1,
+                                        'display' => __('newsletter::subscriber.subscribe_page'),
+                                        'instructions' => __('newsletter::subscriber.subscribe_page_desc'),
+                                    ],
+                                ],
+                                [
+                                    'handle' => 'subscribe_success_page',
+                                    'field'  => [
+                                        'type' => 'entries',
+                                        'max_items' => 1,
+                                        'display' => __('newsletter::subscriber.subscribe_success_page'),
+                                        'instructions' => __('newsletter::subscriber.subscribe_success_page_desc'),
+                                    ],
+                                ],
+                                [
+                                    'handle' => 'manage_page',
+                                    'field'  => [
+                                        'type' => 'entries',
+                                        'max_items' => 1,
+                                        'display' => __('newsletter::subscriber.manage_page'),
+                                        'instructions' => __('newsletter::subscriber.manage_page_desc'),
+                                    ],
+                                ],
+                                [
+                                    'handle' => 'unsubscribe_success_page',
+                                    'field'  => [
+                                        'type' => 'entries',
+                                        'max_items' => 1,
+                                        'display' => __('newsletter::subscriber.unsubscribe_success_page'),
+                                        'instructions' => __('newsletter::subscriber.unsubscribe_success_page_desc'),
+                                    ],
+                                ],
+                            ]
                         ]
                     ],
                 ],

@@ -25,6 +25,7 @@ class CreateSubscriber
                 if ($subscriber->active === false) {
                     if ($doubleOptInEnabled) {
                         $sendDoubleOptIn = new SendDoubleOptIn();
+                        ray($subscriber);
                         $sendDoubleOptIn($subscriber);
                     } else {
                         $subscriber->active = true;
@@ -43,7 +44,7 @@ class CreateSubscriber
             };
 
             $subscriber = Subscriber::create(array_merge($data, [
-                'security_token' => Str::ulid(),
+                'security_token' => Str::ulid()->toString(),
                 'active' => $activeValue
             ]));
 
@@ -51,7 +52,7 @@ class CreateSubscriber
 
             if (! $manualCreation && $doubleOptInEnabled) {
                 $sendDoubleOptIn = new SendDoubleOptIn();
-                $sendDoubleOptIn($subscriber);
+                $sendDoubleOptIn($subscriber->refresh());
             }
 
             return $subscriber;
