@@ -67,6 +67,10 @@ class NewsletterServiceProvider extends AddonServiceProvider
             $this->publishes([
                 __DIR__.'/../lang' => resource_path('lang/vendor/newsletter'),
             ], 'newsletter-lang');
+
+            $this->publishes([
+                __DIR__.'/../config/config.php' => config_path('newsletter.php'),
+            ], 'config');
         }
 
         Statamic::booted(function () {
