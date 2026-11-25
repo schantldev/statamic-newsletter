@@ -13,4 +13,5 @@ return [
     'enforce_subscribe_instructions'        => 'All new subscribers will automatically be assigned to this list',
     'created_at'                            => 'Created at',
     'no_lists'                              => 'No Lists',
+    'no_lists_available_for_site'           => 'No lists available for this site',
 ];

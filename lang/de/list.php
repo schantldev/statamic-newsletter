@@ -13,4 +13,5 @@ return [
     'enforce_subscribe_instructions'        => 'Alle neuen Abonnenten werden automatisch dieser Liste zugeorndet.',
     'created_at'                            => 'Erstellt am',
     'no_lists'                              => 'Keine Listen vorhanden',
+    'no_lists_available_for_site'           => 'Keine Listen für diese Seite verfügbar',
 ];

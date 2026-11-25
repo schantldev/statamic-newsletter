@@ -4,6 +4,7 @@ namespace SchantlDev\Newsletter\Fieldtypes;
 
 use Override;
 use SchantlDev\Newsletter\Models\NewsletterList;
+use Statamic\Facades\Site;
 use Statamic\Fieldtypes\Checkboxes;
 
 class NewsletterLists extends Checkboxes
@@ -37,7 +38,8 @@ class NewsletterLists extends Checkboxes
     {
         return [
             'options' => collect($this->getOptions())
-                ->mapWithKeys(fn ($option) => [$option['key'] => [
+                ->filter(fn (array $option) => collect(NewsletterList::find($option['key'])->sites)->contains(Site::current()->handle()))
+                ->mapWithKeys(fn (array $option) => [$option['key'] => [
                         ...NewsletterList::find($option['key'])->only(['name', 'description']),
                     ]])
                 ->all(),
