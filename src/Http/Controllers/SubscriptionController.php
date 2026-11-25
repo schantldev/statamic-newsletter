@@ -62,7 +62,7 @@ class SubscriptionController
         }
     }
 
-    public function deactivate()
+    public function cancel()
     {
         try {
             $subscriber = Subscriber::where('email', request('email'))->where('security_token', request('token'))->first();
@@ -84,7 +84,7 @@ class SubscriptionController
         }
     }
 
-    public function deactivateOneClick()
+    public function cancelOneClick()
     {
         try {
             // The one click unsub relies on the security_token (ULID) to unsubscribe. The email may not be in the URL

@@ -5,10 +5,11 @@ namespace SchantlDev\Newsletter\Mail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use Illuminate\Support\Collection;
 use SchantlDev\Newsletter\Blueprints\SettingsBlueprint;
+use SchantlDev\Newsletter\Models\Subscriber;
 use SchantlDev\Newsletter\Newsletter as Addon;
 use Statamic\Contracts\Addons\Settings;
+use Statamic\Facades\Fieldset;
 use Statamic\Facades\GlobalSet;
 use Statamic\Fields\Value;
 use Statamic\Support\Arr;
@@ -27,6 +28,16 @@ abstract class NewsletterMailable extends Mailable
 
     public string $newsletterType = 'newsletter';
 
+    public Value $newsletterBuilder;
+
+    public ?string $activateSubscription = null;
+
+    public ?string $cancelSubscription = null;
+
+    public ?string $cancelSubscriptionOneClick = null;
+
+    public ?string $manageSubscription = null;
+
     public function __construct()
     {
         $this->settings = Addon::settings();
@@ -44,5 +55,19 @@ abstract class NewsletterMailable extends Mailable
             ...$layout->toArray(),
             ...$globals->all(),
         ];
+    }
+
+    protected function fillNewsletterData(array $content): void
+    {
+        $fieldsetValues = Fieldset::find('newsletter::newsletter_builder')->fields()->addValues(['newsletter_builder' => $content])->augment()->values();
+        $this->newsletterBuilder = $fieldsetValues->get('newsletter_builder');
+    }
+
+    protected function initSubscriptionLinks(Subscriber $subscriber): void
+    {
+        $this->activateSubscription = $subscriber->activateSubscriptionLink();
+        $this->cancelSubscription = $subscriber->cancelSubscriptionLink();
+        $this->cancelSubscriptionOneClick = $subscriber->cancelSubscriptionOneClickLink();
+        $this->manageSubscription = $subscriber->manageSubscriptionLink();
     }
 }
