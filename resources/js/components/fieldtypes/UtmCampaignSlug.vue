@@ -1,7 +1,7 @@
 <script setup>
 import { Fieldtype } from '@statamic/cms';
 import { Input, injectPublishContext } from '@statamic/cms/ui';
-import { defineEmits, defineExpose, defineProps, ref, watch } from 'vue';
+import { defineProps, ref, watch } from 'vue';
 
 const emit = defineEmits(Fieldtype.emits);
 const props = defineProps(Fieldtype.props);
