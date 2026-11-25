@@ -26,7 +26,6 @@ class CreateSubscriber
                 if ($subscriber->active === false) {
                     if ($doubleOptInEnabled) {
                         $sendDoubleOptIn = new SendDoubleOptIn();
-                        ray($subscriber);
                         $sendDoubleOptIn($subscriber);
                     } else {
                         $subscriber->active = true;
