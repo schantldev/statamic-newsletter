@@ -6,6 +6,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
 use SchantlDev\Newsletter\Blueprints\SettingsBlueprint;
+use SchantlDev\Newsletter\Models\Newsletter as NewsletterModel;
 use SchantlDev\Newsletter\Models\Subscriber;
 use SchantlDev\Newsletter\Newsletter as Addon;
 use Statamic\Contracts\Addons\Settings;
@@ -38,6 +39,8 @@ abstract class NewsletterMailable extends Mailable
 
     public ?string $manageSubscription = null;
 
+    public array $trackingParameters = [];
+
     public function __construct()
     {
         $this->settings = Addon::settings();
@@ -69,5 +72,18 @@ abstract class NewsletterMailable extends Mailable
         $this->cancelSubscription = $subscriber->cancelSubscriptionLink();
         $this->cancelSubscriptionOneClick = $subscriber->cancelSubscriptionOneClickLink();
         $this->manageSubscription = $subscriber->manageSubscriptionLink();
+    }
+
+    protected function initTracking(NewsletterModel $newsletter): void
+    {
+        $sendoutSettings = $newsletter->sendout_settings;
+
+        if (isset($sendoutSettings['use_tracking_links']) && $sendoutSettings['use_tracking_links']) {
+            $this->trackingParameters = collect([
+                'utm_medium' => 'email',
+                'utm_source' => $sendoutSettings['utm_source'] ?? null,
+                'utm_campaign' => $sendoutSettings['utm_campaign'] ?? null,
+            ])->filter()->toArray();
+        }
     }
 }

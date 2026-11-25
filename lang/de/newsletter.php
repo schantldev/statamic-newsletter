@@ -11,6 +11,8 @@ return [
     'utm_source_instructions'               => 'Sollte als "newsletter-{email_id}" gesetzt werden und ist verpflichtend. Bsp.: newsletter-monatlich, newsletter-special.',
     'utm_campaign'                          => 'UTM Kampagne',
     'utm_campaign_instructions'             => 'Der Kampagnen Name in Kleinbuchstaben. Optional, aber empfohlen. Wird automatisch anhand des Betreffs generiert.',
+    'use_tracking_links'                    => 'Benutze Tracking Links',
+    'use_tracking_links_instructions'       => 'Links werden mit den UTM-Daten versehen. Die benutzte Analytics Suite wird diese Links entsprechend tracken.',
     'send_test'                             => 'Sende Test',
     'send_tests'                            => 'Sende an Test-Abonnenten',
     'send'                                  => 'Sende Newsletter',

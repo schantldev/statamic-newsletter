@@ -45,7 +45,7 @@ class NewsletterBlueprint extends Blueprint
                                                 'handle' => 'utm_source',
                                                 'field'  => [
                                                     'type' => 'text',
-                                                    'width' => '50',
+                                                    'width' => '33',
                                                     'default' => 'newsletter',
                                                     'display' => __('newsletter::newsletter.utm_source'),
                                                     'instructions' => __('newsletter::newsletter.utm_source_instructions'),
@@ -59,11 +59,23 @@ class NewsletterBlueprint extends Blueprint
                                                 'field'  => [
                                                     'type' => 'utm_campaign_slug',
                                                     'from' => 'subject',
-                                                    'width' => '50',
+                                                    'width' => '33',
                                                     'display' => __('newsletter::newsletter.utm_campaign'),
                                                     'instructions' => __('newsletter::newsletter.utm_campaign_instructions'),
                                                     'instructions_position' => 'below',
                                                     'validate' => '',
+                                                    'listable' => false,
+                                                ],
+                                            ],
+                                            [
+                                                'handle' => 'use_tracking_links',
+                                                'field'  => [
+                                                    'type' => 'toggle',
+                                                    'width' => '33',
+                                                    'display' => __('newsletter::newsletter.use_tracking_links'),
+                                                    'instructions' => __('newsletter::newsletter.use_tracking_links_instructions'),
+                                                    'instructions_position' => 'below',
+                                                    'default' => true,
                                                     'listable' => false,
                                                 ],
                                             ],

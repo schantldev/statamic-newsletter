@@ -1,3 +1,4 @@
+@use(Illuminate\Support\Uri)
 <!DOCTYPE html>
 <html lang="en" xmlns:v="urn:schemas-microsoft-com:vml">
 <head>

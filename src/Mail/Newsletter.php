@@ -13,6 +13,7 @@ class Newsletter extends NewsletterMailable
 
         $this->fillNewsletterData($this->newsletter->newsletter_builder);
         $this->initSubscriptionLinks($this->subscriber);
+        $this->initTracking($this->newsletter);
     }
 
     public function build(): static
