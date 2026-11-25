@@ -40,8 +40,7 @@ class SubscriptionController
     public function manage()
     {
         try {
-            $subscriber = Subscriber::where('active', true)
-                ->where('email', request('email'))
+            $subscriber = Subscriber::findActive(request('email'))
                 ->where('security_token', request('token'))
                 ->first();
 
@@ -65,7 +64,7 @@ class SubscriptionController
     public function cancel()
     {
         try {
-            $subscriber = Subscriber::where('email', request('email'))->where('security_token', request('token'))->first();
+            $subscriber = Subscriber::findActive(request('email'))->where('security_token', request('token'))->first();
 
             if (! $subscriber) {
                 throw new NotFoundHttpException('Subscriber not found');
