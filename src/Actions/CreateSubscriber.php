@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use SchantlDev\Newsletter\Exceptions\SubscriberAlreadyExists;
 use SchantlDev\Newsletter\Models\Subscriber;
 use SchantlDev\Newsletter\Newsletter;
+use Statamic\Facades\Site;
 
 class CreateSubscriber
 {
@@ -36,6 +37,10 @@ class CreateSubscriber
                 }
 
                 return $subscriber;
+            }
+
+            if (! isset($data['site_handle'])) {
+                $data['site_handle'] = Site::current()->handle();
             }
 
             $activeValue = match($manualCreation) {
