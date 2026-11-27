@@ -16,6 +16,8 @@ return [
     'send_test'                             => 'Send Test',
     'send_tests'                            => 'Send to test subscribers',
     'send'                                  => 'Send Newsletter',
+    'send_utility'                          => 'Send & Test',
+    'send_utility_save_hint'                => 'Save the newsletter first to send test mails.',
     'sent_at'                               => 'Sent at',
     'sendout_count'                         => 'Recipients',
     'success_send_test'                     => 'Test mail has been sent.',

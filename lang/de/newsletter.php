@@ -16,6 +16,8 @@ return [
     'send_test'                             => 'Sende Test',
     'send_tests'                            => 'Sende an Test-Abonnenten',
     'send'                                  => 'Sende Newsletter',
+    'send_utility'                          => 'Senden & Testen',
+    'send_utility_save_hint'                => 'Speichere den Newsletter zuerst, um Test-E-Mails zu senden.',
     'sent_at'                               => 'Versandzeit',
     'sendout_count'                         => 'Empfänger',
     'success_send_test'                     => 'Test E-Mail wurde verschickt.',

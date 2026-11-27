@@ -5,10 +5,9 @@ namespace SchantlDev\Newsletter\Http\Controllers\CP;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
 use Inertia\Inertia;
-use SchantlDev\Newsletter\Actions\SendNewsletter;
-use SchantlDev\Newsletter\Actions\SendTestMail;
-use SchantlDev\Newsletter\Actions\SendTestMails;
 use SchantlDev\Newsletter\Blueprints\NewsletterBlueprint;
+use SchantlDev\Newsletter\Jobs\SendNewsletter;
+use SchantlDev\Newsletter\Jobs\SendPreviewNewsletters;
 use SchantlDev\Newsletter\Models\Newsletter;
 use SchantlDev\Newsletter\Resources\NewslettersCollection;
 use Statamic\Facades\CP\Toast;
@@ -72,6 +71,8 @@ class NewslettersController extends CpController
             'initialMeta' => $fields->meta(),
             'isCreating' => true,
             'submitUrl' => cp_route('newsletters.store'),
+            'previewUrl' => null,
+            'previewTestersUrl' => null,
         ]);
     }
 
@@ -111,7 +112,9 @@ class NewslettersController extends CpController
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),
-            'submitUrl' => cp_route('newsletters.update', $newsletter->id)
+            'submitUrl' => cp_route('newsletters.update', $newsletter->id),
+            'sendPreviewUrl' => cp_route('newsletter.preview', $newsletter),
+            'sendPreviewTestersUrl' => cp_route('newsletter.preview.testers', $newsletter),
         ]);
     }
 
@@ -137,27 +140,23 @@ class NewslettersController extends CpController
         }
     }
 
-    public function sendTest(Newsletter $newsletter)
+    public function sendPreview(Newsletter $newsletter)
     {
+        request()->validate(['email' => 'required|email:dns']);
         $email = request('email');
 
-        (new SendTestMail($newsletter, $email))->execute();
+        SendPreviewNewsletters::dispatch($newsletter, collect($email));
     }
 
-    public function sendToTestSubscribers(Newsletter $newsletter)
+    public function sendPreviewToTestSubscribers(Newsletter $newsletter)
     {
-        (new SendTestMails($newsletter))->execute();
+        SendPreviewNewsletters::dispatch($newsletter);
     }
 
     public function send(Newsletter $newsletter)
     {
-        if (request('date') == null) {
-            $newsletter->sent(now());
-        } else {
-            $newsletter->sent(Carbon::parse(request('date')));
-        }
+        $sendoutTime = Carbon::parse(request('sendout_time') ?? now());
 
-        $newsletter->save();
-        (new SendNewsletter($newsletter))->execute();
+        SendNewsletter::dispatch($newsletter, request('lists', null), $sendoutTime);
     }
 }

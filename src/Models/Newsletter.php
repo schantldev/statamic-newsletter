@@ -2,11 +2,20 @@
 
 namespace SchantlDev\Newsletter\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Unguarded;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-#[Unguarded]
+#[Fillable([
+    'subject',
+    'newsletter_builder',
+    'sendout_settings',
+    'sent_at',
+    'sendout_count',
+    'created_at',
+    'updated_at',
+    'deleted_at']
+)]
 class Newsletter extends Model
 {
     use SoftDeletes;
@@ -18,13 +27,5 @@ class Newsletter extends Model
             'sendout_settings' => 'array',
             'sent_at' => 'datetime',
         ];
-    }
-
-    public function deactivationLink()
-    {
-        return route('newsletter.subscriber_deactivation', [
-            'email' => $this->email,
-            'token' => $this->security_token,
-        ]);
     }
 }

@@ -25,6 +25,12 @@ class Subscriber extends Model
         $query->where('active', true)->where('email', $email);
     }
 
+    #[Scope]
+    protected function whereActive(Builder $query): void
+    {
+        $query->where('active', true);
+    }
+
     public function activateSubscriptionLink()
     {
         return route('newsletter.subscription.activate', [

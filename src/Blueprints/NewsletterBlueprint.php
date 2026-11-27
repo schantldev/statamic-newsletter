@@ -101,6 +101,15 @@ class NewsletterBlueprint extends Blueprint
                                         'listable' => true,
                                     ],
                                 ],
+                                [
+                                    'handle' => 'send_utility',
+                                    'field'  => [
+                                        'type' => 'send_utility',
+                                        'width' => '100',
+                                        'display' => __('newsletter::newsletter.send_utility'),
+                                        'listable' => false,
+                                    ],
+                                ],
                             ],
                         ],
                     ]

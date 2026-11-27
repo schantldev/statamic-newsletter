@@ -142,6 +142,9 @@ class NewsletterServiceProvider extends AddonServiceProvider
             Route::post('newsletter/lists/actions', [NewsletterListsActionController::class, 'run'])->name('newsletter.list_actions');
             Route::post('newsletter/lists/actions/list', [NewsletterListsActionController::class, 'bulkActions']);
             Route::resource('newsletter/lists', NewsletterListsController::class)->except('show', 'destroy');
+
+            Route::post('api/newsletter/preview/{newsletter}', [NewslettersController::class, 'sendPreview'])->name('newsletter.preview');
+            Route::post('api/newsletter/preview/{newsletter}/testers', [NewslettersController::class, 'sendPreviewToTestSubscribers'])->name('newsletter.preview.testers');
         });
 
         return $this;
