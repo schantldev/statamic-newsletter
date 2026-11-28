@@ -40,6 +40,7 @@ class NewsletterBlueprint extends Blueprint
                                     'field' => [
                                         'type' => 'group',
                                         'border' => false,
+                                        'fullscreen' => false,
                                         'fields' => [
                                             [
                                                 'handle' => 'utm_source',
@@ -76,6 +77,15 @@ class NewsletterBlueprint extends Blueprint
                                                     'instructions' => __('newsletter::newsletter.use_tracking_links_instructions'),
                                                     'instructions_position' => 'below',
                                                     'default' => true,
+                                                    'listable' => false,
+                                                ],
+                                            ],
+                                            [
+                                                // Set when the newsletter is sent out. A hidden sub-field is
+                                                // needed so the group fieldtype doesn't drop it on save.
+                                                'handle' => 'lists',
+                                                'field'  => [
+                                                    'type' => 'hidden',
                                                     'listable' => false,
                                                 ],
                                             ],

@@ -134,9 +134,6 @@ class NewsletterServiceProvider extends AddonServiceProvider
             Route::post('newsletter/newsletters/actions', [NewslettersActionController::class, 'run'])->name('newsletter.newsletter_actions');
             Route::post('newsletter/newsletters/actions/list', [NewslettersActionController::class, 'bulkActions']);
             Route::resource('/newsletter/newsletters', NewslettersController::class)->except('show', 'destroy');
-            Route::post('newsletter/sendTest', [NewslettersController::class, 'sendTest'])->name('send_test');
-            Route::post('newsletter/sendTestToTestSubscribers', [NewslettersController::class, 'sendToTestSubscribers'])->name('send_test_subscribers');
-            Route::post('newsletter/send', [NewslettersController::class, 'send'])->name('send');
 
             Route::get('newsletter/lists/json', [NewsletterListsController::class, 'json'])->name('newsletter.lists_endpoint');
             Route::post('newsletter/lists/actions', [NewsletterListsActionController::class, 'run'])->name('newsletter.list_actions');
@@ -145,6 +142,8 @@ class NewsletterServiceProvider extends AddonServiceProvider
 
             Route::post('api/newsletter/preview/{newsletter}', [NewslettersController::class, 'sendPreview'])->name('newsletter.preview');
             Route::post('api/newsletter/preview/{newsletter}/testers', [NewslettersController::class, 'sendPreviewToTestSubscribers'])->name('newsletter.preview.testers');
+            Route::get('api/newsletter/recipients', [NewslettersController::class, 'recipients'])->name('newsletter.recipients');
+            Route::post('api/newsletter/send/{newsletter}', [NewslettersController::class, 'send'])->name('newsletter.send');
         });
 
         return $this;

@@ -9,6 +9,8 @@ use SchantlDev\Newsletter\Blueprints\NewsletterBlueprint;
 use SchantlDev\Newsletter\Jobs\SendNewsletter;
 use SchantlDev\Newsletter\Jobs\SendPreviewNewsletters;
 use SchantlDev\Newsletter\Models\Newsletter;
+use SchantlDev\Newsletter\Models\NewsletterList;
+use SchantlDev\Newsletter\Models\Subscriber;
 use SchantlDev\Newsletter\Resources\NewslettersCollection;
 use Statamic\Facades\CP\Toast;
 use Statamic\Facades\Scope;
@@ -71,8 +73,12 @@ class NewslettersController extends CpController
             'initialMeta' => $fields->meta(),
             'isCreating' => true,
             'submitUrl' => cp_route('newsletters.store'),
-            'previewUrl' => null,
-            'previewTestersUrl' => null,
+            'sendPreviewUrl' => null,
+            'sendPreviewTestersUrl' => null,
+            'recipientCountUrl' => cp_route('newsletter.recipients'),
+            'sendoutUrl' => null,
+            'listOptions' => [],
+            'sent' => false,
         ]);
     }
 
@@ -90,7 +96,7 @@ class NewslettersController extends CpController
             Toast::success(__('Saved'));
 
             return [
-                'redirect' => cp_route('newsletter.subscribers.index'),
+                'redirect' => cp_route('newsletter.index'),
             ];
         } catch (\Exception $e) {
             return response([
@@ -112,9 +118,17 @@ class NewslettersController extends CpController
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),
-            'submitUrl' => cp_route('newsletters.update', $newsletter->id),
+            'submitUrl' => cp_route('newsletters.update', $newsletter),
             'sendPreviewUrl' => cp_route('newsletter.preview', $newsletter),
             'sendPreviewTestersUrl' => cp_route('newsletter.preview.testers', $newsletter),
+            'recipientCountUrl' => cp_route('newsletter.recipients'),
+            'sendoutUrl' => cp_route('newsletter.send', $newsletter),
+            'listOptions' => NewsletterList::query()
+                ->orderBy('name')
+                ->get()
+                ->map(fn (NewsletterList $list) => ['id' => (string) $list->id, 'name' => $list->name])
+                ->all(),
+            'sent' => ! is_null($newsletter->sendout_count),
         ]);
     }
 
@@ -153,10 +167,33 @@ class NewslettersController extends CpController
         SendPreviewNewsletters::dispatch($newsletter);
     }
 
+    public function recipients()
+    {
+        request()->validate([
+            'lists' => ['nullable', 'array'],
+            'lists.*' => ['integer', 'exists:newsletter_lists,id'],
+        ]);
+
+        $lists = NewsletterList::findMany(request('lists', []));
+
+        $count = $lists->isEmpty()
+            ? Subscriber::whereActive()->count()
+            : Subscriber::whereActive()->whereAttachedTo($lists, 'lists')->count();
+
+        return ['count' => $count];
+    }
+
     public function send(Newsletter $newsletter)
     {
-        $sendoutTime = Carbon::parse(request('sendout_time') ?? now());
+        request()->validate([
+            'lists' => ['nullable', 'array'],
+            'lists.*' => ['integer', 'exists:newsletter_lists,id'],
+            'sendout_time' => ['nullable', 'date'],
+        ]);
 
-        SendNewsletter::dispatch($newsletter, request('lists', null), $sendoutTime);
+        $sendoutTime = request('sendout_time') ? Carbon::parse(request('sendout_time')) : now();
+        $sendoutTime->isPast() && $sendoutTime = now(); // don't allow a time in the past
+
+        SendNewsletter::dispatch($newsletter, NewsletterList::findMany(request('lists')), $sendoutTime,);
     }
 }

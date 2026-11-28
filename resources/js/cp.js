@@ -8,6 +8,7 @@ import NewsletterListsListing from "./components/Listing/NewsletterListsListing.
 import NewsletterListsIndex from "./pages/newsletter-lists/Index.vue";
 import NewsletterListsPublish from "./pages/newsletter-lists/Publish.vue";
 import UtmCampaignSlug from "./components/fieldtypes/UtmCampaignSlug.vue";
+import SendUtility from "./components/fieldtypes/SendUtility.vue";
 
 Statamic.booting(() => {
     Statamic.$inertia.register('newsletter::Subscribers/Index', SubscribersIndex);
@@ -23,6 +24,7 @@ Statamic.booting(() => {
     Statamic.$components.register("newsletters-listing", NewslettersListing);
     Statamic.$components.register("newsletter-lists-listing", NewsletterListsListing);
     Statamic.$components.register("utm_campaign_slug-fieldtype", UtmCampaignSlug);
+    Statamic.$components.register("send_utility-fieldtype", SendUtility);
 });
 
 // Reuse the core checkboxes fieldtype UI for the dynamic newsletter_lists fieldtype.

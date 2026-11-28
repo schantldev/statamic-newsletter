@@ -16,8 +16,6 @@ class SendNewsletter implements ShouldQueue
 {
     use Queueable, Dispatchable;
 
-    private ?Collection $subscribers = null;
-
     public function __construct(
         private Newsletter $newsletter,
         private readonly ?Collection $lists,
@@ -29,16 +27,26 @@ class SendNewsletter implements ShouldQueue
 
     public function handle(): void
     {
-        if ($this->lists->isNotEmpty()) {
-            $this->subscribers = Subscriber::whereAttachedTo($this->lists, 'lists')->get();
+        $subscribers = null;
+
+        if ($this->lists?->isNotEmpty()) {
+            $subscribers = Subscriber::whereActive()->whereAttachedTo($this->lists, 'lists')->get();
         } else {
-            $this->subscribers = Subscriber::whereActive()->get();
+            $subscribers = Subscriber::whereActive()->get();
         }
 
-        $this->newsletter->sendout_count = $this->subscribers->count();
+        $this->newsletter->sendout_count = $subscribers->count();
         $this->newsletter->sent_at = $this->sendoutTime;
+
+        if ($this->lists->isNotEmpty()) {
+            $this->newsletter->sendout_settings = [
+                ...($this->newsletter->sendout_settings ?? []),
+                'lists' => $this->lists->pluck('name')->all(),
+            ];
+        }
+
         $this->newsletter->save();
 
-        $this->subscribers->each(fn (Subscriber $s) => Mail::later($this->sendoutTime, new NewsletterMailable($this->newsletter, $s)));
+        $subscribers->each(fn (Subscriber $s) => Mail::later($this->sendoutTime, new NewsletterMailable($this->newsletter, $s)));
     }
 }
