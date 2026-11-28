@@ -50,7 +50,6 @@ class Subscriber extends Model
     public function cancelSubscriptionOneClickLink()
     {
         return route('newsletter.subscription.cancel-one-click', [
-            'email' => $this->email,
             'token' => $this->security_token,
         ]);
     }
