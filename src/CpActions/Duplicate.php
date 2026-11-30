@@ -19,11 +19,11 @@ class Duplicate extends \Statamic\Actions\Action
     #[Override]
     public function visibleTo($item)
     {
-        if ( $item instanceof Newsletter) {
+        if ($item instanceof Newsletter) {
             return true;
         }
 
-        return parent::visibleTo($item);
+        return false;
     }
 
     #[Override]
