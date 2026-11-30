@@ -8,7 +8,7 @@ use Illuminate\Queue\SerializesModels;
 use SchantlDev\Pigeon\Blueprints\SettingsBlueprint;
 use SchantlDev\Pigeon\Models\Newsletter as NewsletterModel;
 use SchantlDev\Pigeon\Models\Subscriber;
-use SchantlDev\Pigeon\Newsletter as Addon;
+use SchantlDev\Pigeon\Pigeon;
 use Statamic\Contracts\Addons\Settings;
 use Statamic\Facades\Fieldset;
 use Statamic\Facades\GlobalSet;
@@ -43,7 +43,7 @@ abstract class NewsletterMailable extends Mailable
 
     public function __construct()
     {
-        $this->settings = Addon::settings();
+        $this->settings = Pigeon::settings();
 
         $this->fromName = Arr::get($this->settings->raw(), 'send_from_name', '');
 

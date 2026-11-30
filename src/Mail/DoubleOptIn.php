@@ -3,7 +3,7 @@
 namespace SchantlDev\Pigeon\Mail;
 
 use SchantlDev\Pigeon\Models\Subscriber;
-use SchantlDev\Pigeon\Newsletter as Addon;
+use SchantlDev\Pigeon\Pigeon;
 use Statamic\Support\Arr;
 
 class DoubleOptIn extends NewsletterMailable
@@ -16,7 +16,7 @@ class DoubleOptIn extends NewsletterMailable
     {
         parent::__construct();
 
-        $content = Arr::get(Addon::settings()->raw(), 'double_opt_in_content.newsletter_builder', []);
+        $content = Arr::get(Pigeon::settings()->raw(), 'double_opt_in_content.newsletter_builder', []);
 
         $this->fillNewsletterData($content);
         $this->initSubscriptionLinks($this->subscriber);

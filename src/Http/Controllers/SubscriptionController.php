@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Log;
 use SchantlDev\Pigeon\Actions\ActivateSubscriber;
 use SchantlDev\Pigeon\Actions\Unsubscribe;
 use SchantlDev\Pigeon\Models\Subscriber;
-use SchantlDev\Pigeon\Newsletter as Addon;
+use SchantlDev\Pigeon\Pigeon as Addon;
 use Statamic\Exceptions\NotFoundHttpException;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Site;

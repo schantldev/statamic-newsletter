@@ -6,7 +6,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Support\Str;
 use SchantlDev\Pigeon\Exceptions\SubscriberAlreadyExists;
 use SchantlDev\Pigeon\Models\Subscriber;
-use SchantlDev\Pigeon\Newsletter;
+use SchantlDev\Pigeon\Pigeon;
 use Statamic\Facades\Site;
 
 class CreateSubscriber
@@ -15,7 +15,7 @@ class CreateSubscriber
     public function __invoke(array $data, ?array $newsletterLists, bool $manualCreation = false): ?Subscriber
     {
         try {
-            $doubleOptInEnabled = (bool) Newsletter::settings()->get('double_opt_in', false);
+            $doubleOptInEnabled = (bool) Pigeon::settings()->get('double_opt_in', false);
             $data['email'] = str($data['email'])->trim()->toString();
 
             /*

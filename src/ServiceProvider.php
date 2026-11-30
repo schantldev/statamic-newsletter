@@ -24,9 +24,9 @@ use Statamic\Facades\Permission;
 use Statamic\Providers\AddonServiceProvider;
 use Statamic\Statamic;
 
-class NewsletterServiceProvider extends AddonServiceProvider
+class ServiceProvider extends AddonServiceProvider
 {
-    protected $viewNamespace = 'newsletter';
+    protected $viewNamespace = 'pigeon';
 
     protected $vite = [
         'input' => [
@@ -50,7 +50,7 @@ class NewsletterServiceProvider extends AddonServiceProvider
     {
         parent::boot();
 
-        $this->loadTranslationsFrom(__DIR__.'/../lang', 'newsletter');
+        $this->loadTranslationsFrom(__DIR__.'/../lang', 'pigeon');
 
         $this
             ->bootPermissions()
@@ -62,14 +62,14 @@ class NewsletterServiceProvider extends AddonServiceProvider
         if ($this->app->runningInConsole()) {
             $this->publishesMigrations([
                 __DIR__.'/../database/migrations' => database_path('migrations'),
-            ], 'newsletter-migrations');
+            ], 'pigeon-migrations');
 
             $this->publishes([
-                __DIR__.'/../lang' => resource_path('lang/vendor/newsletter'),
-            ], 'newsletter-lang');
+                __DIR__.'/../lang' => resource_path('lang/vendor/pigeon'),
+            ], 'pigeon-lang');
 
             $this->publishes([
-                __DIR__.'/../config/config.php' => config_path('newsletter.php'),
+                __DIR__.'/../config/config.php' => config_path('pigeon.php'),
             ], 'config');
         }
 
@@ -81,39 +81,39 @@ class NewsletterServiceProvider extends AddonServiceProvider
     private function bootPermissions(): static
     {
         $this->app->booted(function () {
-            Permission::group('newsletter_general', __('newsletter::permissions.general'), function () {
+            Permission::group('newsletter_general', __('pigeon::permissions.general'), function () {
                 Permission::register('view newsletters', function ($permission) {
                     $permission
-                        ->label(__('newsletter::addon.permission_view_newsletters'))
+                        ->label(__('pigeon::addon.permission_view_newsletters'))
                         ->children([
                             Permission::make('create/edit newsletter')
-                                ->label(__('newsletter::addon.permission_create_edit_newsletter')),
+                                ->label(__('pigeon::addon.permission_create_edit_newsletter')),
                             Permission::make('delete newsletter')
-                                ->label(__('newsletter::addon.permission_delete_newsletter')),
+                                ->label(__('pigeon::addon.permission_delete_newsletter')),
                         ]);
                 });
 
                 Permission::register('view subscribers', function ($permission) {
                     $permission
-                        ->label(__('newsletter::addon.permission_view_subscribers'))
+                        ->label(__('pigeon::addon.permission_view_subscribers'))
                         ->children([
                             Permission::make('create subscriber')
-                                ->label(__('newsletter::addon.permission_create_subscriber')),
+                                ->label(__('pigeon::addon.permission_create_subscriber')),
                             Permission::make('edit subscriber')
-                                ->label(__('newsletter::addon.permission_edit_subscriber')),
+                                ->label(__('pigeon::addon.permission_edit_subscriber')),
                             Permission::make('delete subscriber')
-                                ->label(__('newsletter::addon.permission_delete_subscriber')),
+                                ->label(__('pigeon::addon.permission_delete_subscriber')),
                         ]);
                 });
 
                 Permission::register('view newsletter lists', function ($permission) {
                     $permission
-                        ->label(__('newsletter::addon.permission_view_lists'))
+                        ->label(__('pigeon::addon.permission_view_lists'))
                         ->children([
                             Permission::make('create/edit newsletter list')
-                                ->label(__('newsletter::addon.permission_create_edit_list')),
+                                ->label(__('pigeon::addon.permission_create_edit_list')),
                             Permission::make('delete newsletter list')
-                                ->label(__('newsletter::addon.permission_delete_list')),
+                                ->label(__('pigeon::addon.permission_delete_list')),
                         ]);
                 });
             });
@@ -157,19 +157,19 @@ class NewsletterServiceProvider extends AddonServiceProvider
     private function bootNavigation(): static
     {
         Nav::extend(function (\Statamic\CP\Navigation\Nav $nav) {
-            $navItem = $nav->item(__('newsletter::newsletter.general'));
+            $navItem = $nav->item(__('pigeon::newsletter.general'));
             $navItem->section('Tools');
             $navItem->route('newsletters.index');
             $navItem->icon('mail-inbox-content');
             $navItem->can('view newsletters');
             $navItem->children([
-                $nav->item(__('newsletter::newsletter.model_name_plural'))
+                $nav->item(__('pigeon::newsletter.model_name_plural'))
                     ->route('newsletters.index')
                     ->can('view newsletters'),
-                $nav->item(__('newsletter::subscriber.model_name_plural'))
+                $nav->item(__('pigeon::subscriber.model_name_plural'))
                     ->route('subscribers.index')
                     ->can('view subscribers'),
-                $nav->item(__('newsletter::list.model_name_plural'))
+                $nav->item(__('pigeon::list.model_name_plural'))
                     ->route('lists.index')
                     ->can('view newsletter lists'),
                 $nav->item(__('Settings'))

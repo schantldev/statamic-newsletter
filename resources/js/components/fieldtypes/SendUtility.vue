@@ -141,7 +141,7 @@ function confirmSend() {
         />
     </div>
     <div v-if="!sendPreviewUrl" class="mt-1 text-xs text-gray-500 dark:text-gray-400">
-        {{ __('newsletter::newsletter.send_utility_save_hint') }}
+        {{ __('pigeon::newsletter.send_utility_save_hint') }}
     </div>
 
     <template v-if="showSendout">
