@@ -21,6 +21,7 @@ class NewsletterPreview extends NewsletterMailable
         if ($resolveSubscriber) {
             $this->subscriber = Subscriber::findActive($this->sendToEmail)->first();
             $this->subscriber && $this->newsletterType = 'newsletter';
+            $this->initSubscriptionLinks($this->subscriber);
         }
     }
 
