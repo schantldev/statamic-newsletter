@@ -7,5 +7,5 @@ use SchantlDev\Pigeon\Http\Controllers\SubscriptionController;
 
 Route::get('api/pigeon/subscription/activate', [SubscriptionController::class, 'activate'])->name('pigeon.subscription.activate');
 Route::get('api/pigeon/subscription/deactivate', [SubscriptionController::class, 'cancel'])->name('pigeon.subscription.cancel');
-Route::get('api/pigeon/subscription/deactivate-one-click', [SubscriptionController::class, 'cancelOneClick'])->name('pigeon.subscription.cancel-one-click');
+Route::post('api/pigeon/subscription/deactivate-one-click', [SubscriptionController::class, 'cancelOneClick'])->name('pigeon.subscription.cancel-one-click');
 Route::get('api/pigeon/subscription/manage', [SubscriptionController::class, 'manage'])->name('pigeon.subscription.manage');
