@@ -10,9 +10,7 @@ import {
     Panel,
     Header
 } from '@statamic/cms/ui';
-import {
-    DateFormatter
-} from '@statamic/cms';
+import { DateFormatter } from '@statamic/cms';
 import {ref} from 'vue';
 
 const props = defineProps({

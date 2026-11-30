@@ -12,6 +12,7 @@ import {
     Panel,
     Header
 } from '@statamic/cms/ui';
+import { DateFormatter } from '@statamic/cms';
 import {ref} from 'vue';
 
 const props = defineProps({
@@ -60,6 +61,9 @@ const preferencesPrefix = ref('newsletter.subscribers');
                             <span class="title-index-field" v-text="subscriber.email"/>
                         </Link>
                         <span v-else v-text="subscriber.email"/>
+                    </template>
+                    <template #cell-created_at="{ row: newsletter }">
+                        {{ newsletter.created_at ? DateFormatter.format(newsletter.created_at) : '' }}
                     </template>
                     <template #prepended-row-actions="{ row: subscriber }">
                         <DropdownItem
