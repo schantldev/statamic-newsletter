@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'general'                               => 'Newsletter',
+    'general'                               => 'Pigeon',
 
     'permission_view_newsletters'           => 'Zeige Newsletter',
     'permission_create_edit_newsletter'     => 'Newsletter erstellen/editieren',

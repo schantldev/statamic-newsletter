@@ -17,7 +17,7 @@ class SubscriberBlueprint extends Blueprint
                             'field'  => [
                                 'type' => 'text',
                                 'width' => '50',
-                                'display' => __('newsletter::subscriber.email'),
+                                'display' => __('pigeon::subscriber.email'),
                                 'validate' => 'required|email|min:3',
                                 'listable' => true,
                             ],
@@ -29,7 +29,7 @@ class SubscriberBlueprint extends Blueprint
                                 'mode' => 'select',
                                 'max_items' => 1,
                                 'width' => '50',
-                                'display' => __('newsletter::subscriber.site_handle'),
+                                'display' => __('pigeon::subscriber.site_handle'),
                                 'validate' => 'required',
                                 'listable' => false,
                             ],
@@ -42,7 +42,7 @@ class SubscriberBlueprint extends Blueprint
                             'handle' => 'active',
                             'field'  => [
                                 'type' => 'toggle',
-                                'display' => __('newsletter::subscriber.active'),
+                                'display' => __('pigeon::subscriber.active'),
                                 'listable' => true,
                             ],
                         ],
@@ -50,7 +50,7 @@ class SubscriberBlueprint extends Blueprint
                             'handle' => 'tester',
                             'field'  => [
                                 'type' => 'toggle',
-                                'display' => __('newsletter::subscriber.tester'),
+                                'display' => __('pigeon::subscriber.tester'),
                                 'listable' => true,
                             ],
                         ],
@@ -58,7 +58,7 @@ class SubscriberBlueprint extends Blueprint
                             'handle' => 'newsletter_lists',
                             'field'  => [
                                 'type' => 'newsletter_lists',
-                                'display' => __('newsletter::list.model_name_plural'),
+                                'display' => __('pigeon::list.model_name_plural'),
                                 'listable' => true,
                             ],
                         ],
@@ -67,7 +67,7 @@ class SubscriberBlueprint extends Blueprint
                             'field'  => [
                                 'type' => 'date',
                                 'visibility' => 'read_only',
-                                'display'  => __('newsletter::subscriber.subscribed_since'),
+                                'display'  => __('pigeon::subscriber.subscribed_since'),
                                 'listable' => 'hidden',
                             ],
                         ],
@@ -76,7 +76,7 @@ class SubscriberBlueprint extends Blueprint
                             'field'  => [
                                 'type' => 'date',
                                 'visibility' => 'read_only',
-                                'display'  => __('newsletter::subscriber.unsubscribed_at'),
+                                'display'  => __('pigeon::subscriber.unsubscribed_at'),
                                 'listable' => 'hidden',
                             ],
                         ]

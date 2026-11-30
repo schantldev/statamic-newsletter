@@ -81,7 +81,7 @@ class ServiceProvider extends AddonServiceProvider
     private function bootPermissions(): static
     {
         $this->app->booted(function () {
-            Permission::group('newsletter_general', __('pigeon::permissions.general'), function () {
+            Permission::group('pigeon_general', __('pigeon::addon.general'), function () {
                 Permission::register('view newsletters', function ($permission) {
                     $permission
                         ->label(__('pigeon::addon.permission_view_newsletters'))
@@ -125,25 +125,25 @@ class ServiceProvider extends AddonServiceProvider
     private function bootCpRoutes(): static
     {
         Statamic::pushCpRoutes(function () {
-            Route::get('newsletter/subscribers/json', [SubscribersCPController::class, 'json'])->name('newsletter.subscribers_endpoint');
-            Route::post('newsletter/subscribers/actions', [SubscribersActionController::class, 'run'])->name('newsletter.subscriber_actions');
-            Route::post('newsletter/subscribers/actions/list', [SubscribersActionController::class, 'bulkActions']);
-            Route::resource('newsletter/subscribers', SubscribersCPController::class)->except('show', 'destroy');
+            Route::get('pigeon/subscribers/json', [SubscribersCPController::class, 'json'])->name('pigeon.subscribers_endpoint');
+            Route::post('pigeon/subscribers/actions', [SubscribersActionController::class, 'run'])->name('pigeon.subscriber_actions');
+            Route::post('pigeon/subscribers/actions/list', [SubscribersActionController::class, 'bulkActions']);
+            Route::resource('pigeon/subscribers', SubscribersCPController::class)->except('show', 'destroy');
 
-            Route::get('newsletter/newsletters/json', [NewslettersController::class, 'json'])->name('newsletter.newsletters_endpoint');
-            Route::post('newsletter/newsletters/actions', [NewslettersActionController::class, 'run'])->name('newsletter.newsletter_actions');
-            Route::post('newsletter/newsletters/actions/list', [NewslettersActionController::class, 'bulkActions']);
-            Route::resource('/newsletter/newsletters', NewslettersController::class)->except('show', 'destroy');
+            Route::get('pigeon/newsletters/json', [NewslettersController::class, 'json'])->name('pigeon.newsletters_endpoint');
+            Route::post('pigeon/newsletters/actions', [NewslettersActionController::class, 'run'])->name('pigeon.newsletter_actions');
+            Route::post('pigeon/newsletters/actions/list', [NewslettersActionController::class, 'bulkActions']);
+            Route::resource('/pigeon/newsletters', NewslettersController::class)->except('show', 'destroy');
 
-            Route::get('newsletter/lists/json', [NewsletterListsController::class, 'json'])->name('newsletter.lists_endpoint');
-            Route::post('newsletter/lists/actions', [NewsletterListsActionController::class, 'run'])->name('newsletter.list_actions');
-            Route::post('newsletter/lists/actions/list', [NewsletterListsActionController::class, 'bulkActions']);
-            Route::resource('newsletter/lists', NewsletterListsController::class)->except('show', 'destroy');
+            Route::get('pigeon/lists/json', [NewsletterListsController::class, 'json'])->name('pigeon.lists_endpoint');
+            Route::post('pigeon/lists/actions', [NewsletterListsActionController::class, 'run'])->name('pigeon.list_actions');
+            Route::post('pigeon/lists/actions/list', [NewsletterListsActionController::class, 'bulkActions']);
+            Route::resource('pigeon/lists', NewsletterListsController::class)->except('show', 'destroy');
 
-            Route::post('api/newsletter/preview/{newsletter}', [NewslettersController::class, 'sendPreview'])->name('newsletter.preview');
-            Route::post('api/newsletter/preview/{newsletter}/testers', [NewslettersController::class, 'sendPreviewToTestSubscribers'])->name('newsletter.preview.testers');
-            Route::get('api/newsletter/recipients', [NewslettersController::class, 'recipients'])->name('newsletter.recipients');
-            Route::post('api/newsletter/send/{newsletter}', [NewslettersController::class, 'send'])->name('newsletter.send');
+            Route::post('api/pigeon/preview/{newsletter}', [NewslettersController::class, 'sendPreview'])->name('newsletter.preview');
+            Route::post('api/pigeon/preview/{newsletter}/testers', [NewslettersController::class, 'sendPreviewToTestSubscribers'])->name('newsletter.preview.testers');
+            Route::get('api/pigeon/recipients', [NewslettersController::class, 'recipients'])->name('newsletter.recipients');
+            Route::post('api/pigeon/send/{newsletter}', [NewslettersController::class, 'send'])->name('newsletter.send');
         });
 
         return $this;
@@ -174,7 +174,7 @@ class ServiceProvider extends AddonServiceProvider
                     ->can('view newsletter lists'),
                 $nav->item(__('Settings'))
                     ->route('addons.settings.edit', $this->getAddon()->slug())
-                    ->can('edit schantldev/statamic-newsletter settings'),
+                    ->can('edit schantldev/statamic-pigeon settings'),
             ]);
         });
 

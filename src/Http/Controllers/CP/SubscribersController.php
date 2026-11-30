@@ -27,13 +27,13 @@ class SubscribersController extends CpController
 
         $columns = SubscriberBlueprint::make()
             ->columns()
-            ->setPreferred('newsletter.subscribers.columns')
+            ->setPreferred('pigeon.subscribers.columns')
             ->rejectUnlisted()
             ->values();
 
-        return Inertia::render('newsletter::Subscribers/Index', [
-            'endpoint' => cp_route('newsletter.subscribers_endpoint'),
-            'actionUrl' => cp_route('newsletter.subscriber_actions'),
+        return Inertia::render('pigeon::Subscribers/Index', [
+            'endpoint' => cp_route('pigeon.subscribers_endpoint'),
+            'actionUrl' => cp_route('pigeon.subscriber_actions'),
             'createUrl' => cp_route('subscribers.create'),
             'filters' => Scope::filters('subscribers'),
             'columns' => $columns,
@@ -55,7 +55,7 @@ class SubscribersController extends CpController
         );
 
         return new SubscribersCollection($query->paginate($request->input('perPage')))
-            ->columnPreferenceKey('newsletter.subscribers.columns')
+            ->columnPreferenceKey('pigeon.subscribers.columns')
             ->additional(['meta' => [
                 'activeFilterBadges' => $activeFilterBadges,
             ]]);
@@ -68,7 +68,7 @@ class SubscribersController extends CpController
         $blueprint = SubscriberBlueprint::make();
         $fields = $blueprint->fields()->preProcess();
 
-        return Inertia::render('newsletter::Subscribers/Publish', [
+        return Inertia::render('pigeon::Subscribers/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),
@@ -115,7 +115,7 @@ class SubscribersController extends CpController
         $blueprint = SubscriberBlueprint::make();
         $fields = $blueprint->fields()->addValues($values)->preProcess();
 
-        return Inertia::render('newsletter::Subscribers/Publish', [
+        return Inertia::render('pigeon::Subscribers/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),

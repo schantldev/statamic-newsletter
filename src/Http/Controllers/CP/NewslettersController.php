@@ -28,13 +28,13 @@ class NewslettersController extends CpController
 
         $columns = NewsletterBlueprint::make()
             ->columns()
-            ->setPreferred('newsletter.newsletters.columns')
+            ->setPreferred('pigeon.newsletters.columns')
             ->rejectUnlisted()
             ->values();
 
-        return Inertia::render('newsletter::Newsletters/Index', [
-            'endpoint' => cp_route('newsletter.newsletters_endpoint'),
-            'actionUrl' => cp_route('newsletter.newsletter_actions'),
+        return Inertia::render('pigeon::Newsletters/Index', [
+            'endpoint' => cp_route('pigeon.newsletters_endpoint'),
+            'actionUrl' => cp_route('pigeon.newsletter_actions'),
             'createUrl' => cp_route('newsletters.create'),
             'filters' => Scope::filters('newsletters'),
             'columns' => $columns,
@@ -57,7 +57,7 @@ class NewslettersController extends CpController
         );
 
         return new NewslettersCollection($query->paginate($request->input('perPage')))
-            ->columnPreferenceKey('newsletter.subscribers.columns');
+            ->columnPreferenceKey('pigeon.subscribers.columns');
     }
 
     public function create()
@@ -67,7 +67,7 @@ class NewslettersController extends CpController
         $blueprint = NewsletterBlueprint::make();
         $fields = $blueprint->fields()->preProcess();
 
-        return Inertia::render('newsletter::Newsletters/Publish', [
+        return Inertia::render('pigeon::Newsletters/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),
@@ -114,7 +114,7 @@ class NewslettersController extends CpController
         $blueprint = NewsletterBlueprint::make();
         $fields = $blueprint->fields()->addValues($values)->preProcess();
 
-        return Inertia::render('newsletter::Newsletters/Publish', [
+        return Inertia::render('pigeon::Newsletters/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),

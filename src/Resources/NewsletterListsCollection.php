@@ -3,7 +3,7 @@
 namespace SchantlDev\Pigeon\Resources;
 
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use SchantlDev\Pigoen\Blueprints\ListBlueprint;
+use SchantlDev\Pigeon\Blueprints\ListBlueprint;
 use Statamic\Http\Resources\CP\Concerns\HasRequestedColumns;
 
 class NewsletterListsCollection extends ResourceCollection

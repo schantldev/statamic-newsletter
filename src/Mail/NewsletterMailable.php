@@ -54,7 +54,7 @@ abstract class NewsletterMailable extends Mailable
         $globals = GlobalSet::all()->mapWithKeys(fn ($global) => [$global->handle() => $global->inDefaultSite()])->filter();
 
         $this->viewData = [
-            ...config('newsletter.theme', []),
+            ...config('pigeon.theme', []),
             ...$layout->toArray(),
             ...$globals->all(),
         ];
@@ -62,7 +62,7 @@ abstract class NewsletterMailable extends Mailable
 
     protected function fillNewsletterData(array $content): void
     {
-        $fieldsetValues = Fieldset::find('newsletter::newsletter_builder')->fields()->addValues(['newsletter_builder' => $content])->augment()->values();
+        $fieldsetValues = Fieldset::find('pigeon::newsletter_builder')->fields()->addValues(['newsletter_builder' => $content])->augment()->values();
         $this->newsletterBuilder = $fieldsetValues->get('newsletter_builder');
     }
 

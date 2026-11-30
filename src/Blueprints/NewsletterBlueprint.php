@@ -10,18 +10,18 @@ class NewsletterBlueprint extends Blueprint
     {
         return Blueprint::make()->setContents([
             'tabs' => [
-                __('newsletter::newsletter.general') => [
+                __('pigeon::newsletter.general') => [
                     'sections' => [
                         'main' => [
                             'fields' => [
                                 [
-                                    'import' => 'newsletter::newsletter_builder',
+                                    'import' => 'pigeon::newsletter_builder',
                                 ]
                             ],
                         ]
                     ],
                 ],
-                __('newsletter::newsletter.sendout_settings') => [
+                __('pigeon::newsletter.sendout_settings') => [
                     'sections' => [
                         'main' => [
                             'fields' => [
@@ -30,7 +30,7 @@ class NewsletterBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'text',
                                         'width' => '100',
-                                        'display' => __('newsletter::newsletter.subject'),
+                                        'display' => __('pigeon::newsletter.subject'),
                                         'validate' => 'required',
                                         'listable' => true,
                                     ],
@@ -48,8 +48,8 @@ class NewsletterBlueprint extends Blueprint
                                                     'type' => 'text',
                                                     'width' => '33',
                                                     'default' => 'newsletter',
-                                                    'display' => __('newsletter::newsletter.utm_source'),
-                                                    'instructions' => __('newsletter::newsletter.utm_source_instructions'),
+                                                    'display' => __('pigeon::newsletter.utm_source'),
+                                                    'instructions' => __('pigeon::newsletter.utm_source_instructions'),
                                                     'instructions_position' => 'below',
                                                     'validate' => 'required',
                                                     'listable' => false,
@@ -61,8 +61,8 @@ class NewsletterBlueprint extends Blueprint
                                                     'type' => 'utm_campaign_slug',
                                                     'from' => 'subject',
                                                     'width' => '33',
-                                                    'display' => __('newsletter::newsletter.utm_campaign'),
-                                                    'instructions' => __('newsletter::newsletter.utm_campaign_instructions'),
+                                                    'display' => __('pigeon::newsletter.utm_campaign'),
+                                                    'instructions' => __('pigeon::newsletter.utm_campaign_instructions'),
                                                     'instructions_position' => 'below',
                                                     'validate' => '',
                                                     'listable' => false,
@@ -73,8 +73,8 @@ class NewsletterBlueprint extends Blueprint
                                                 'field'  => [
                                                     'type' => 'toggle',
                                                     'width' => '33',
-                                                    'display' => __('newsletter::newsletter.use_tracking_links'),
-                                                    'instructions' => __('newsletter::newsletter.use_tracking_links_instructions'),
+                                                    'display' => __('pigeon::newsletter.use_tracking_links'),
+                                                    'instructions' => __('pigeon::newsletter.use_tracking_links_instructions'),
                                                     'instructions_position' => 'below',
                                                     'default' => true,
                                                     'listable' => false,
@@ -97,7 +97,7 @@ class NewsletterBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'hidden',
                                         'width' => '100',
-                                        'display' => __('newsletter::newsletter.sent'),
+                                        'display' => __('pigeon::newsletter.sent'),
                                         'time_enabled' => true,
                                         'listable' => true,
                                     ],
@@ -107,7 +107,7 @@ class NewsletterBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'hidden',
                                         'width' => '100',
-                                        'display' => __('newsletter::newsletter.sendout_count'),
+                                        'display' => __('pigeon::newsletter.sendout_count'),
                                         'listable' => true,
                                     ],
                                 ],
@@ -116,7 +116,7 @@ class NewsletterBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'send_utility',
                                         'width' => '100',
-                                        'display' => __('newsletter::newsletter.send_utility'),
+                                        'display' => __('pigeon::newsletter.send_utility'),
                                         'listable' => false,
                                     ],
                                 ],

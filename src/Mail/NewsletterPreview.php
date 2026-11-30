@@ -41,7 +41,7 @@ class NewsletterPreview extends NewsletterMailable
 
     public function build(): static
     {
-        return $this->view('newsletter::newsletter')
+        return $this->view('pigeon::newsletter')
             ->subject($this->newsletter->subject)
             ->to($this->sendToEmail);
     }

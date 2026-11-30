@@ -28,13 +28,13 @@ class NewsletterListsController extends CpController
 
         $columns = ListBlueprint::make()
             ->columns()
-            ->setPreferred('newsletter.lists.columns')
+            ->setPreferred('pigeon.lists.columns')
             ->rejectUnlisted()
             ->values();
 
-        return Inertia::render('newsletter::Lists/Index', [
-            'endpoint' => cp_route('newsletter.lists_endpoint'),
-            'actionUrl' => cp_route('newsletter.list_actions'),
+        return Inertia::render('pigeon::Lists/Index', [
+            'endpoint' => cp_route('pigeon.lists_endpoint'),
+            'actionUrl' => cp_route('pigeon.list_actions'),
             'createUrl' => cp_route('lists.create'),
             'filters' => Scope::filters('newsletter_lists'),
             'columns' => $columns,
@@ -58,7 +58,7 @@ class NewsletterListsController extends CpController
         );
 
         return new NewsletterListsCollection($query->paginate($request->input('perPage')))
-            ->columnPreferenceKey('newsletter.lists.columns');
+            ->columnPreferenceKey('pigeon.lists.columns');
     }
 
     public function create()
@@ -68,7 +68,7 @@ class NewsletterListsController extends CpController
         $blueprint = ListBlueprint::make();
         $fields = $blueprint->fields()->preProcess();
 
-        return Inertia::render('newsletter::Lists/Publish', [
+        return Inertia::render('pigeon::Lists/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),
@@ -115,7 +115,7 @@ class NewsletterListsController extends CpController
         $blueprint = ListBlueprint::make();
         $fields = $blueprint->fields()->addValues($values)->preProcess();
 
-        return Inertia::render('newsletter::Lists/Publish', [
+        return Inertia::render('pigeon::Lists/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
             'initialValues' => $fields->values(),
             'initialMeta' => $fields->meta(),

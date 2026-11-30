@@ -30,7 +30,7 @@ const preferencesPrefix = ref('newsletter.lists');
 
 <template>
     <div>
-        <Header :title="__('newsletter::list.model_name_plural')" icon="fieldtype-list">
+        <Header :title="__('pigeon::list.model_name_plural')" icon="fieldtype-list">
             <ui-button
                 v-if="can('create/edit list')"
                 :href="createUrl"
@@ -51,7 +51,7 @@ const preferencesPrefix = ref('newsletter.lists');
             <div class="relative flex flex-1 items-center gap-3 mb-3">
                 <ListingSearch/>
             </div>
-            <span v-if="!items.length" v-text="__('newsletter::list.no_lists')"/>
+            <span v-if="!items.length" v-text="__('pigeon::list.no_lists')"/>
             <Panel v-else>
                 <ListingTable>
                     <template #cell-name="{ row: list }">

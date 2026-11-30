@@ -23,12 +23,12 @@ const props = defineProps({
     createUrl: String,
 });
 
-const preferencesPrefix = ref('newsletter.newsletters');
+const preferencesPrefix = ref('pigeon.newsletters');
 </script>
 
 <template>
     <div>
-        <Header :title="__('newsletter::newsletter.model_name_plural')" icon="mail-inbox-content">
+        <Header :title="__('pigeon::newsletter.model_name_plural')" icon="mail-inbox-content">
             <ui-button
                 v-if="can('create/edit newsletter')"
                 :href="createUrl"

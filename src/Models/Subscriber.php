@@ -33,7 +33,7 @@ class Subscriber extends Model
 
     public function activateSubscriptionLink()
     {
-        return route('newsletter.subscription.activate', [
+        return route('pigeon.subscription.activate', [
             'email' => $this->email,
             'token' => $this->security_token,
         ]);
@@ -41,7 +41,7 @@ class Subscriber extends Model
 
     public function cancelSubscriptionLink()
     {
-        return route('newsletter.subscription.cancel', [
+        return route('pigeon.subscription.cancel', [
             'email' => $this->email,
             'token' => $this->security_token,
         ]);
@@ -49,14 +49,14 @@ class Subscriber extends Model
 
     public function cancelSubscriptionOneClickLink()
     {
-        return route('newsletter.subscription.cancel-one-click', [
+        return route('pigeon.subscription.cancel-one-click', [
             'token' => $this->security_token,
         ]);
     }
 
     public function manageSubscriptionLink()
     {
-        return route('newsletter.subscription.manage', [
+        return route('pigeon.subscription.manage', [
             'email' => $this->email,
             'token' => $this->security_token,
         ]);

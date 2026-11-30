@@ -24,7 +24,7 @@ class DoubleOptIn extends NewsletterMailable
 
     public function build(): static
     {
-        return $this->view('newsletter::newsletter')
+        return $this->view('pigeon::newsletter')
             ->subject($this->settings->get('double_opt_in_subject'))
             ->to($this->subscriber->email);
     }

@@ -33,7 +33,7 @@ function send(url, action, payload) {
         .post(url, payload)
         .then(() => {
             $toast.success(
-                __(action === 'test' ? 'newsletter::newsletter.success_send_test' : 'newsletter::newsletter.success_send_tests')
+                __(action === 'test' ? 'pigeon::newsletter.success_send_test' : 'newsletter::newsletter.success_send_tests')
             );
         })
         .catch((error) => {
@@ -104,7 +104,7 @@ function confirmSend() {
         .then(() => {
             sendModal.value = false;
             hasBeenSent.value = true;
-            $toast.success(__('newsletter::newsletter.success_send'));
+            $toast.success(__('pigeon::newsletter.success_send'));
         })
         .catch((error) => {
             $toast.error(error.response?.data?.message ?? __('Something went wrong'));
@@ -127,14 +127,14 @@ function confirmSend() {
         />
         <Button
             variant="primary"
-            :text="__('newsletter::newsletter.send_test')"
+            :text="__('pigeon::newsletter.send_test')"
             :disabled="disabled || !email"
             :loading="sending === 'test'"
             @click="sendTest"
         />
         <Button
             variant="primary"
-            :text="__('newsletter::newsletter.send_tests')"
+            :text="__('pigeon::newsletter.send_tests')"
             :disabled="disabled"
             :loading="sending === 'testers'"
             @click="sendToTestSubscribers"
@@ -151,7 +151,7 @@ function confirmSend() {
                 :model-value="selected"
                 @update:model-value="updateSelection"
             >
-                <Checkbox :value="ALL_SUBSCRIBERS" :label="__('newsletter::newsletter.all_subscribers')" />
+                <Checkbox :value="ALL_SUBSCRIBERS" :label="__('pigeon::newsletter.all_subscribers')" />
                 <Checkbox
                     v-for="list in listOptions"
                     :key="list.id"
@@ -163,7 +163,7 @@ function confirmSend() {
             <div class=" mt-1.5 mb-4">
                 <span
                     class="block w-full text-sm text-gray-500 dark:text-gray-400"
-                    v-text="__('newsletter::newsletter.recipient_count', { count: recipientCount ?? '...' })"
+                    v-text="__('pigeon::newsletter.recipient_count', { count: recipientCount ?? '...' })"
                 />
             </div>
 
@@ -177,7 +177,7 @@ function confirmSend() {
                     />
                     <Button
                         variant="primary"
-                        :text="__('newsletter::newsletter.send')"
+                        :text="__('pigeon::newsletter.send')"
                         :disabled="!selected.length || sending !== null"
                         :loading="sending === 'sendout'"
                         @click="sendModal = true"
@@ -190,12 +190,12 @@ function confirmSend() {
     <ConfirmationModal
         :open="sendModal"
         :busy="sending === 'sendout'"
-        :title="__('newsletter::newsletter.send')"
+        :title="__('pigeon::newsletter.send')"
         :body-text="
             sendoutTime
-                ? __('newsletter::newsletter.sendout_confirmation_time', { time: DateFormatter.format(sendoutTime), count: recipientCount ?? 0 })
-                : __('newsletter::newsletter.sendout_confirmation_instantly', { count: recipientCount ?? 0 })"
-        :button-text="__('newsletter::newsletter.send')"
+                ? __('pigeon::newsletter.sendout_confirmation_time', { time: DateFormatter.format(sendoutTime), count: recipientCount ?? 0 })
+                : __('pigeon::newsletter.sendout_confirmation_instantly', { count: recipientCount ?? 0 })"
+        :button-text="__('pigeon::newsletter.send')"
         @confirm="confirmSend"
         @cancel="sendModal = false"
     />

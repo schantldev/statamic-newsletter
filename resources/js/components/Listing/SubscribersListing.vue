@@ -24,12 +24,12 @@ const props = defineProps({
     filter: Array,
 });
 
-const preferencesPrefix = ref('newsletter.subscribers');
+const preferencesPrefix = ref('pigeon.subscribers');
 </script>
 
 <template>
     <div>
-        <Header :title="__('newsletter::subscriber.model_name_plural')" icon="fieldtype-user_groups">
+        <Header :title="__('pigeon::subscriber.model_name_plural')" icon="fieldtype-user_groups">
             <ui-button
                 v-if="can('create subscriber')"
                 :href="createUrl"

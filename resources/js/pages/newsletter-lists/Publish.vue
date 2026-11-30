@@ -37,8 +37,8 @@ function save() {
 </script>
 
 <template>
-    <Head :title="isCreating ? __('newsletter::list.create') : __('newsletter::list.edit', {name: values.name})" />
-    <Header :title="isCreating ? __('newsletter::list.create') : __('newsletter::list.edit', {name: values.name})">
+    <Head :title="isCreating ? __('pigeon::list.create') : __('pigeon::list.edit', {name: values.name})" />
+    <Header :title="isCreating ? __('pigeon::list.create') : __('pigeon::list.edit', {name: values.name})">
         <Button text="Save" variant="primary" :disabled="saving" @click="save" />
     </Header>
 

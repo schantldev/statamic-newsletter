@@ -17,7 +17,7 @@ class ListBlueprint extends Blueprint
                             'field'  => [
                                 'type' => 'text',
                                 'width' => '50',
-                                'display' => __('newsletter::list.name'),
+                                'display' => __('pigeon::list.name'),
                                 'validate' => 'required',
                                 'listable' => true,
                             ],
@@ -28,8 +28,8 @@ class ListBlueprint extends Blueprint
                                 'type' => 'sites',
                                 'mode' => 'select',
                                 'width' => '50',
-                                'display' => __('newsletter::list.sites'),
-                                'instructions' => __('newsletter::list.sites_instructions'),
+                                'display' => __('pigeon::list.sites'),
+                                'instructions' => __('pigeon::list.sites_instructions'),
                                 'instructions_position' => 'below',
                                 'listable' => false,
                             ],
@@ -39,7 +39,7 @@ class ListBlueprint extends Blueprint
                             'field'  => [
                                 'type' => 'textarea',
                                 'width' => '100',
-                                'display' => __('newsletter::list.description'),
+                                'display' => __('pigeon::list.description'),
                                 'listable' => false,
                             ],
                         ],
@@ -51,8 +51,8 @@ class ListBlueprint extends Blueprint
                             'handle' => 'enforce_subscribe',
                             'field'  => [
                                 'type' => 'toggle',
-                                'display' => __('newsletter::list.enforce_subscribe'),
-                                'instructions' => __('newsletter::list.enforce_subscribe_instructions'),
+                                'display' => __('pigeon::list.enforce_subscribe'),
+                                'instructions' => __('pigeon::list.enforce_subscribe_instructions'),
                                 'instructions_position' => 'below',
                                 'listable' => true,
                             ],
@@ -62,7 +62,7 @@ class ListBlueprint extends Blueprint
                             'field'  => [
                                 'type' => 'integer',
                                 'visibility' => 'read_only',
-                                'display' => __('newsletter::subscriber.model_name_plural'),
+                                'display' => __('pigeon::subscriber.model_name_plural'),
                                 'listable' => true,
                             ],
                         ],
@@ -71,7 +71,7 @@ class ListBlueprint extends Blueprint
                             'field'  => [
                                 'type' => 'date',
                                 'visibility' => 'read_only',
-                                'display' => __('newsletter::list.created_at'),
+                                'display' => __('pigeon::list.created_at'),
                                 'listable' => 'hidden',
                             ],
                         ],

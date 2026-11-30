@@ -8,7 +8,7 @@ class ActiveSubscribersFilter extends Filter
 {
     public static function title()
     {
-        return __('newsletter::subscriber.active');
+        return __('pigeon::subscriber.active');
     }
 
     public function fieldItems()

@@ -11,14 +11,14 @@ import UtmCampaignSlug from "./components/fieldtypes/UtmCampaignSlug.vue";
 import SendUtility from "./components/fieldtypes/SendUtility.vue";
 
 Statamic.booting(() => {
-    Statamic.$inertia.register('newsletter::Subscribers/Index', SubscribersIndex);
-    Statamic.$inertia.register('newsletter::Subscribers/Publish', SubscribersPublish);
+    Statamic.$inertia.register('pigeon::Subscribers/Index', SubscribersIndex);
+    Statamic.$inertia.register('pigeon::Subscribers/Publish', SubscribersPublish);
 
-    Statamic.$inertia.register('newsletter::Newsletters/Index', NewslettersIndex);
-    Statamic.$inertia.register('newsletter::Newsletters/Publish', NewslettersPublish);
+    Statamic.$inertia.register('pigeon::Newsletters/Index', NewslettersIndex);
+    Statamic.$inertia.register('pigeon::Newsletters/Publish', NewslettersPublish);
 
-    Statamic.$inertia.register('newsletter::Lists/Index', NewsletterListsIndex);
-    Statamic.$inertia.register('newsletter::Lists/Publish', NewsletterListsPublish);
+    Statamic.$inertia.register('pigeon::Lists/Index', NewsletterListsIndex);
+    Statamic.$inertia.register('pigeon::Lists/Publish', NewsletterListsPublish);
 
     Statamic.$components.register("subscribers-listing", SubscribersListing);
     Statamic.$components.register("newsletters-listing", NewslettersListing);

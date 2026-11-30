@@ -23,15 +23,15 @@
     </style>
     <![endif]-->
     <title>{{ $subject }}</title>
-    @include('newsletter::layout.style')
+    @include('pigeon::layout.style')
 </head>
 <body style="background-color: {{ $backgroundColor }}; margin: 0; padding: 0; width: 100%; word-break: break-word; -webkit-font-smoothing: antialiased">
 <div role="article" aria-roledescription="email" aria-label="{{ $subject }}" lang="en" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif">
-    @include('newsletter::layout.header')
+    @include('pigeon::layout.header')
 
     @yield('content')
 
-    @include('newsletter::layout.footer')
+    @include('pigeon::layout.footer')
 </div>
 </body>
 </html>

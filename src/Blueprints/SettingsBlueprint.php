@@ -10,7 +10,7 @@ class SettingsBlueprint extends Blueprint
     {
         return Blueprint::make()->setContents([
             'tabs' => [
-                __('newsletter::addon.settings_tab_general') => [
+                __('pigeon::addon.settings_tab_general') => [
                     'sections' => [
                         'main' => [
                             'fields' => [
@@ -18,7 +18,7 @@ class SettingsBlueprint extends Blueprint
                                     'handle' => 'send_from_name',
                                     'field'  => [
                                         'type' => 'text',
-                                        'display' => __('newsletter::addon.settings_mail_name'),
+                                        'display' => __('pigeon::addon.settings_mail_name'),
                                         'validate' => 'required|min:3',
                                     ],
                                 ],
@@ -26,8 +26,8 @@ class SettingsBlueprint extends Blueprint
                                     'handle' => 'send_from_email',
                                     'field'  => [
                                         'type' => 'text',
-                                        'display' => __('newsletter::addon.settings_mail_from'),
-                                        'instructions' => __('newsletter::addon.settings_mail_from_desc'),
+                                        'display' => __('pigeon::addon.settings_mail_from'),
+                                        'instructions' => __('pigeon::addon.settings_mail_from_desc'),
                                         'validate' => 'required|email|min:3',
                                     ],
                                 ],
@@ -35,8 +35,8 @@ class SettingsBlueprint extends Blueprint
                                     'handle' => 'return_path',
                                     'field'  => [
                                         'type' => 'text',
-                                        'display' => __('newsletter::addon.settings_return_path'),
-                                        'instructions' => __('newsletter::addon.settings_return_path_desc'),
+                                        'display' => __('pigeon::addon.settings_return_path'),
+                                        'instructions' => __('pigeon::addon.settings_return_path_desc'),
                                         'validate' => 'email',
                                     ],
                                 ],
@@ -49,8 +49,8 @@ class SettingsBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'entries',
                                         'max_items' => 1,
-                                        'display' => __('newsletter::subscriber.subscribe_page'),
-                                        'instructions' => __('newsletter::subscriber.subscribe_page_desc'),
+                                        'display' => __('pigeon::subscriber.subscribe_page'),
+                                        'instructions' => __('pigeon::subscriber.subscribe_page_desc'),
                                     ],
                                 ],
                                 [
@@ -58,8 +58,8 @@ class SettingsBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'entries',
                                         'max_items' => 1,
-                                        'display' => __('newsletter::subscriber.subscribe_success_page'),
-                                        'instructions' => __('newsletter::subscriber.subscribe_success_page_desc'),
+                                        'display' => __('pigeon::subscriber.subscribe_success_page'),
+                                        'instructions' => __('pigeon::subscriber.subscribe_success_page_desc'),
                                     ],
                                 ],
                                 [
@@ -67,8 +67,8 @@ class SettingsBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'entries',
                                         'max_items' => 1,
-                                        'display' => __('newsletter::subscriber.manage_page'),
-                                        'instructions' => __('newsletter::subscriber.manage_page_desc'),
+                                        'display' => __('pigeon::subscriber.manage_page'),
+                                        'instructions' => __('pigeon::subscriber.manage_page_desc'),
                                     ],
                                 ],
                                 [
@@ -76,15 +76,15 @@ class SettingsBlueprint extends Blueprint
                                     'field'  => [
                                         'type' => 'entries',
                                         'max_items' => 1,
-                                        'display' => __('newsletter::subscriber.unsubscribe_success_page'),
-                                        'instructions' => __('newsletter::subscriber.unsubscribe_success_page_desc'),
+                                        'display' => __('pigeon::subscriber.unsubscribe_success_page'),
+                                        'instructions' => __('pigeon::subscriber.unsubscribe_success_page_desc'),
                                     ],
                                 ],
                             ]
                         ]
                     ],
                 ],
-                __('newsletter::addon.settings_tab_double_opt_in') => [
+                __('pigeon::addon.settings_tab_double_opt_in') => [
                     'sections' => [
                         'main' => [
                             'fields' => [
@@ -92,15 +92,15 @@ class SettingsBlueprint extends Blueprint
                                     'handle' => 'double_opt_in',
                                     'field'  => [
                                         'type' => 'toggle',
-                                        'display' => __('newsletter::addon.settings_double_opt_in'),
-                                        'instructions' => __('newsletter::addon.settings_double_opt_in_desc'),
+                                        'display' => __('pigeon::addon.settings_double_opt_in'),
+                                        'instructions' => __('pigeon::addon.settings_double_opt_in_desc'),
                                     ],
                                 ],
                                 [
                                     'handle' => 'double_opt_in_subject',
                                     'field'  => [
                                         'type' => 'text',
-                                        'display' => __('newsletter::newsletter.subject'),
+                                        'display' => __('pigeon::newsletter.subject'),
                                     ],
                                 ],
                                 [
@@ -112,7 +112,7 @@ class SettingsBlueprint extends Blueprint
                                         'fullscreen' => false,
                                         'border' => false,
                                         'fields' => [
-                                            ['import' => 'newsletter::newsletter_builder'],
+                                            ['import' => 'pigeon::newsletter_builder'],
                                         ],
                                     ],
                                 ],
@@ -120,11 +120,11 @@ class SettingsBlueprint extends Blueprint
                         ]
                     ],
                 ],
-                __('newsletter::addon.settings_tab_layout_fields') => [
+                __('pigeon::addon.settings_tab_layout_fields') => [
                     'sections' => [
                         'main' => [
-                            'display' => __('newsletter::addon.settings_layout_display'),
-                            'instructions' => __('newsletter::addon.settings_layout_instructions'),
+                            'display' => __('pigeon::addon.settings_layout_display'),
+                            'instructions' => __('pigeon::addon.settings_layout_instructions'),
                             'fields' => [
                                 [
                                     'handle' => 'layout',
@@ -135,7 +135,7 @@ class SettingsBlueprint extends Blueprint
                                         'fullscreen' => false,
                                         'border' => false,
                                         'fields' => [
-                                            ['import' => 'newsletter::layout'],
+                                            ['import' => 'pigeon::layout'],
                                         ],
                                     ],
                                 ],

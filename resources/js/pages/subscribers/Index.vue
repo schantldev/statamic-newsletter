@@ -12,7 +12,7 @@ defineProps({
 </script>
 
 <template>
-    <Head :title="[__('newsletter::subscriber.model_name_plural')]" />
+    <Head :title="[__('pigeon::subscriber.model_name_plural')]" />
 
     <SubscribersListing
         :endpoint="endpoint"
