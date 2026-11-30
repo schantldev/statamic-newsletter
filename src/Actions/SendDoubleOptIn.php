@@ -8,15 +8,8 @@ use SchantlDev\Newsletter\Mail\DoubleOptIn;
 
 class SendDoubleOptIn
 {
-    private $subscriber;
-
-    public function __construct(Subscriber $subscriber)
+    public function __invoke(Subscriber $subscriber): void
     {
-        $this->subscriber = $subscriber;
-    }
-
-    public function execute()
-    {
-        Mail::send(new DoubleOptIn($this->subscriber));
+        Mail::send(new DoubleOptIn($subscriber));
     }
 }

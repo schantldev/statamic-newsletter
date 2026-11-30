@@ -1,0 +1,50 @@
+title: 'Newsletter Builder'
+fields:
+  -
+    handle: newsletter_builder
+    field:
+      display: 'Newsletter Builder'
+      type: replicator
+      icon: replicator
+      localizable: false
+      sets:
+        main:
+          display: Main
+          sets:
+            text:
+              display: Text
+              icon: text-align-left
+              fields:
+                -
+                  handle: text
+                  field:
+                    buttons:
+                      - h1
+                      - h2
+                      - h3
+                      - bold
+                      - italic
+                      - unorderedlist
+                      - orderedlist
+                      - removeformat
+                      - anchor
+                    save_html: true
+                    allow_source: true
+                    display: Text
+                    type: bard
+                    icon: bard
+                    localizable: false
+            image:
+              display: Image
+              icon: image
+              fields:
+                -
+                  handle: image
+                  field:
+                    mode: grid
+                    container: assets
+                    max_files: 1
+                    display: Image
+                    type: assets
+                    icon: assets
+                    localizable: false

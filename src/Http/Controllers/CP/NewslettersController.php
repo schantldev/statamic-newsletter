@@ -2,151 +2,198 @@
 
 namespace SchantlDev\Newsletter\Http\Controllers\CP;
 
+use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\App;
-use SchantlDev\Newsletter\Actions\SendNewsletter;
-use SchantlDev\Newsletter\Actions\SendTestMail;
-use SchantlDev\Newsletter\Actions\SendTestMails;
-use SchantlDev\Newsletter\Data\Newsletter;
-use SchantlDev\Newsletter\Facades\Newsletter as NewsletterFacade;
+use Inertia\Inertia;
+use SchantlDev\Newsletter\Blueprints\NewsletterBlueprint;
+use SchantlDev\Newsletter\Jobs\SendNewsletter;
+use SchantlDev\Newsletter\Jobs\SendPreviewNewsletters;
+use SchantlDev\Newsletter\Models\Newsletter;
+use SchantlDev\Newsletter\Models\NewsletterList;
 use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Providers\BlueprintProvider;
-use Statamic\CP\Column;
+use SchantlDev\Newsletter\Resources\NewslettersCollection;
+use Statamic\Facades\CP\Toast;
+use Statamic\Facades\Scope;
 use Statamic\Http\Controllers\CP\CpController;
+use Statamic\Http\Requests\FilteredRequest;
 
 class NewslettersController extends CpController
 {
+    public string $defaultSortColumn = 'id';
+    public string $defaultSortDirection = 'desc';
+
     public function index()
     {
-        $this->authorize('index', Subscriber::class);
+        $this->authorize('view newsletters', Newsletter::class);
 
-        $newsletters = NewsletterFacade::all()->map(function ($newsletter) {
-            if (auth()->user()->can('create/edit newsletter')) {
-                $newsletter->edit_route = route('statamic.cp.newsletter.newsletters.edit', $newsletter->id());
-            }
+        $columns = NewsletterBlueprint::make()
+            ->columns()
+            ->setPreferred('newsletter.newsletters.columns')
+            ->rejectUnlisted()
+            ->values();
 
-            if (auth()->user()->can('delete newsletter')) {
-                $newsletter->delete_route = 'newsletter/newsletters'; // base route for deletion, id will be set by Vue
-            }
-
-            if ($newsletter->sent() != null) {
-                $newsletter->sent_human = Carbon::parse($newsletter->sent)->format(config('statamic.system.date_format').' H:i');
-            }
-
-            return $newsletter;
-        });
-
-        return view('newsletter::cp.newsletters.index', [
-            'newsletters' => $newsletters,
-            'columns' => [
-                Column::make('subject')->label(__('newsletter::newsletter.subject')),
-                Column::make('sent_human')->label(__('newsletter::newsletter.sent')),
-                Column::make('receipients')->label(__('newsletter::newsletter.receipients')),
-            ],
+        return Inertia::render('newsletter::Newsletters/Index', [
+            'endpoint' => cp_route('newsletter.newsletters_endpoint'),
+            'actionUrl' => cp_route('newsletter.newsletter_actions'),
+            'createUrl' => cp_route('newsletters.create'),
+            'filters' => Scope::filters('newsletters'),
+            'columns' => $columns,
+            'sortColumn' => $this->defaultSortColumn,
+            'sortDirection' => $this->defaultSortDirection,
         ]);
+    }
+
+    public function json(FilteredRequest $request)
+    {
+        $query = Newsletter::query();
+
+        if ($search = $request->input('search')) {
+            $query->where('subject', 'like', "%{$search}%");
+        }
+
+        $query->orderBy(
+            $request->input('sort', $this->defaultSortColumn), // column
+            $request->input('order', $this->defaultSortDirection) // direction
+        );
+
+        return new NewslettersCollection($query->paginate($request->input('perPage')))
+            ->columnPreferenceKey('newsletter.subscribers.columns');
     }
 
     public function create()
     {
-        $this->authorize('create', Newsletter::class);
+        $this->authorize('create/edit newsletter', Newsletter::class);
 
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
-        $fields    = $blueprint->fields()->preProcess();
+        $blueprint = NewsletterBlueprint::make();
+        $fields = $blueprint->fields()->preProcess();
 
-        return view('newsletter::cp.newsletters.create', [
+        return Inertia::render('newsletter::Newsletters/Publish', [
             'blueprint' => $blueprint->toPublishArray(),
-            'values'    => $fields->values(),
-            'meta'      => $fields->meta(),
+            'initialValues' => $fields->values(),
+            'initialMeta' => $fields->meta(),
+            'isCreating' => true,
+            'submitUrl' => cp_route('newsletters.store'),
+            'sendPreviewUrl' => null,
+            'sendPreviewTestersUrl' => null,
+            'recipientCountUrl' => cp_route('newsletter.recipients'),
+            'sendoutUrl' => null,
+            'listOptions' => [],
+            'sent' => false,
         ]);
     }
 
     public function store()
     {
-        $this->authorize('store', Newsletter::class);
+        $this->authorize('create/edit newsletter', Newsletter::class);
 
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
+        $blueprint = NewsletterBlueprint::make();
         $fields = $blueprint->fields()->addValues(request()->all());
         $fields->validate();
-        $values = collect($fields->process()->values());
+        $values = $fields->process()->values()->toArray();
 
-        $newsletter = new Newsletter();
-        $values->each(function ($value, $key) use (&$newsletter) {
-            $newsletter->$key = $value;
-        });
+        try {
+            Newsletter::create($values);
+            Toast::success(__('Saved'));
 
-        $newsletter->save();
+            return [
+                'redirect' => cp_route('newsletter.index'),
+            ];
+        } catch (\Exception $e) {
+            return response([
+                'message' => 'Something went wrong',
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
     }
 
-    public function edit($newsletter)
+    public function edit(Newsletter $newsletter)
     {
-        $newsletter = NewsletterFacade::find($newsletter);
-        $this->authorize('edit', $newsletter);
+        $this->authorize('create/edit newsletter', $newsletter);
 
-        $values = $newsletter->data();
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
+        $values = $newsletter->toArray();
+
+        $blueprint = NewsletterBlueprint::make();
         $fields = $blueprint->fields()->addValues($values)->preProcess();
 
-        return view('newsletter::cp.newsletters.edit', [
-            'newsletter'    => $newsletter,
-            'blueprint'     => $blueprint->toPublishArray(),
-            'values'        => $fields->values(),
-            'meta'          => $fields->meta(),
+        return Inertia::render('newsletter::Newsletters/Publish', [
+            'blueprint' => $blueprint->toPublishArray(),
+            'initialValues' => $fields->values(),
+            'initialMeta' => $fields->meta(),
+            'submitUrl' => cp_route('newsletters.update', $newsletter),
+            'sendPreviewUrl' => cp_route('newsletter.preview', $newsletter),
+            'sendPreviewTestersUrl' => cp_route('newsletter.preview.testers', $newsletter),
+            'recipientCountUrl' => cp_route('newsletter.recipients'),
+            'sendoutUrl' => cp_route('newsletter.send', $newsletter),
+            'listOptions' => NewsletterList::query()
+                ->orderBy('name')
+                ->get()
+                ->map(fn (NewsletterList $list) => ['id' => (string) $list->id, 'name' => $list->name])
+                ->all(),
+            'sent' => ! is_null($newsletter->sendout_count),
         ]);
     }
 
-    public function update($newsletter)
+    public function update(Newsletter $newsletter)
     {
-        $newsletter = NewsletterFacade::find($newsletter);
-        $this->authorize('update', $newsletter);
+        $this->authorize('create/edit newsletter', $newsletter);
 
-        $blueprint_provider = App::make(BlueprintProvider::class);
-        $blueprint = $blueprint_provider->getBlueprint();
+        $blueprint = NewsletterBlueprint::make();
         $fields = $blueprint->fields()->addValues(request()->all());
         $fields->validate();
-        $values = collect($fields->process()->values());
+        $values = $fields->process()->values()->toArray();
 
-        $values->each(function ($value, $key) use ($newsletter) {
-            $newsletter->$key($value);
-        });
+        try {
+            $newsletter->update($values);
 
-        $newsletter->save();
-    }
-
-    public function destroy($id)
-    {
-        $newsletter = NewsletterFacade::find($id);
-        $this->authorize('delete', $newsletter);
-        $newsletter->delete();
-    }
-
-    public function sendTest()
-    {
-        $email = request('email');
-        $newsletter = NewsletterFacade::find(request('newsletter'));
-
-        (new SendTestMail($newsletter, $email))->execute();
-    }
-
-    public function sendTests()
-    {
-        $newsletter = NewsletterFacade::find(request('newsletter'));
-
-        (new SendTestMails($newsletter))->execute();
-    }
-
-    public function send()
-    {
-        $newsletter = NewsletterFacade::find(request('newsletter'));
-        if (request('date') == null) {
-            $newsletter->sent(now());
-        } else {
-            $newsletter->sent(Carbon::parse(request('date')));
+            return response([
+                'message' => __('Saved')
+            ], Response::HTTP_OK);
+        } catch (\Exception $e) {
+            return response([
+                'message' => __('Something went wrong')
+            ], Response::HTTP_INTERNAL_SERVER_ERROR);
         }
+    }
 
-        $newsletter->save();
-        (new SendNewsletter($newsletter))->execute();
+    public function sendPreview(Newsletter $newsletter)
+    {
+        request()->validate(['email' => 'required|email:dns']);
+        $email = request('email');
+
+        SendPreviewNewsletters::dispatch($newsletter, collect($email));
+    }
+
+    public function sendPreviewToTestSubscribers(Newsletter $newsletter)
+    {
+        SendPreviewNewsletters::dispatch($newsletter);
+    }
+
+    public function recipients()
+    {
+        request()->validate([
+            'lists' => ['nullable', 'array'],
+            'lists.*' => ['integer', 'exists:newsletter_lists,id'],
+        ]);
+
+        $lists = NewsletterList::findMany(request('lists', []));
+
+        $count = $lists->isEmpty()
+            ? Subscriber::whereActive()->count()
+            : Subscriber::whereActive()->whereAttachedTo($lists, 'lists')->count();
+
+        return ['count' => $count];
+    }
+
+    public function send(Newsletter $newsletter)
+    {
+        request()->validate([
+            'lists' => ['nullable', 'array'],
+            'lists.*' => ['integer', 'exists:newsletter_lists,id'],
+            'sendout_time' => ['nullable', 'date'],
+        ]);
+
+        $sendoutTime = request('sendout_time') ? Carbon::parse(request('sendout_time')) : now();
+        $sendoutTime->isPast() && $sendoutTime = now(); // don't allow a time in the past
+
+        SendNewsletter::dispatch($newsletter, NewsletterList::findMany(request('lists')), $sendoutTime,);
     }
 }

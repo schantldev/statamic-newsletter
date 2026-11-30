@@ -2,9 +2,15 @@
 
 namespace SchantlDev\Newsletter;
 
+
+use Statamic\Contracts\Addons\Settings;
+use Statamic\Facades\Addon;
+
 class Newsletter
 {
-    public const ADDON_NAME = 'Newsletter';
-    public const CODE_NAME = 'newsletter';
-    public const VERSION = '1.0.0-Alpha';
+    const string PACKAGE = 'schantldev/statamic-newsletter';
+    public static function settings(): Settings
+    {
+        return Addon::get(static::PACKAGE)->settings();
+    }
 }

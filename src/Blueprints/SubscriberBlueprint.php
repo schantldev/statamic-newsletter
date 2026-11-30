@@ -6,7 +6,7 @@ use Statamic\Facades\Blueprint;
 
 class SubscriberBlueprint extends Blueprint
 {
-    public function __invoke()
+    public static function make(): \Statamic\Fields\Blueprint
     {
         return Blueprint::make()->setContents([
             'sections' => [
@@ -15,39 +15,71 @@ class SubscriberBlueprint extends Blueprint
                         [
                             'handle' => 'email',
                             'field'  => [
-                                'type'     => 'text',
-                                'width'    => '50',
-                                'display'  => __('newsletter::subscriber.email'),
+                                'type' => 'text',
+                                'width' => '50',
+                                'display' => __('newsletter::subscriber.email'),
                                 'validate' => 'required|email|min:3',
+                                'listable' => true,
                             ],
                         ],
                         [
                             'handle' => 'site_handle',
                             'field'  => [
-                                'type'         => 'sites',
-                                'mode'          => 'select',
-                                'max_items'          => 1,
-                                'width'         => '50',
-                                'display'      => __('newsletter::subscriber.site_handle'),
-                                'validate'      => 'required',
+                                'type' => 'sites',
+                                'mode' => 'select',
+                                'max_items' => 1,
+                                'width' => '50',
+                                'display' => __('newsletter::subscriber.site_handle'),
+                                'validate' => 'required',
+                                'listable' => false,
+                            ],
+                        ],
+                    ],
+                ],
+                'sidebar' => [
+                    'fields' => [
+                        [
+                            'handle' => 'active',
+                            'field'  => [
+                                'type' => 'toggle',
+                                'display' => __('newsletter::subscriber.active'),
+                                'listable' => true,
                             ],
                         ],
                         [
                             'handle' => 'tester',
                             'field'  => [
-                                'type'         => 'toggle',
-                                'width'         => '50',
-                                'display'      => __('newsletter::subscriber.tester'),
+                                'type' => 'toggle',
+                                'display' => __('newsletter::subscriber.tester'),
+                                'listable' => true,
                             ],
                         ],
                         [
-                            'handle' => 'active',
+                            'handle' => 'newsletter_lists',
                             'field'  => [
-                                'type'         => 'toggle',
-                                'width'         => '50',
-                                'display'      => __('newsletter::subscriber.active'),
+                                'type' => 'newsletter_lists',
+                                'display' => __('newsletter::list.model_name_plural'),
+                                'listable' => true,
                             ],
                         ],
+                        [
+                            'handle' => 'created_at',
+                            'field'  => [
+                                'type' => 'date',
+                                'visibility' => 'read_only',
+                                'display'  => __('newsletter::subscriber.subscribed_since'),
+                                'listable' => 'hidden',
+                            ],
+                        ],
+                        [
+                            'handle' => 'deleted_at',
+                            'field'  => [
+                                'type' => 'date',
+                                'visibility' => 'read_only',
+                                'display'  => __('newsletter::subscriber.unsubscribed_at'),
+                                'listable' => 'hidden',
+                            ],
+                        ]
                     ],
                 ],
             ],
