@@ -1,8 +1,8 @@
 <?php
 
-namespace SchantlDev\Newsletter\Actions;
+namespace SchantlDev\Pigeon\Actions;
 
-use SchantlDev\Newsletter\Models\Subscriber;
+use SchantlDev\Pigeon\Models\Subscriber;
 
 class UpdateSubscriber
 {

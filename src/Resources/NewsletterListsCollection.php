@@ -1,9 +1,9 @@
 <?php
 
-namespace SchantlDev\Newsletter\Resources;
+namespace SchantlDev\Pigeon\Resources;
 
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use SchantlDev\Newsletter\Blueprints\ListBlueprint;
+use SchantlDev\Pigoen\Blueprints\ListBlueprint;
 use Statamic\Http\Resources\CP\Concerns\HasRequestedColumns;
 
 class NewsletterListsCollection extends ResourceCollection

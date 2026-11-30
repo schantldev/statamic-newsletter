@@ -1,9 +1,9 @@
 <?php
 
-namespace SchantlDev\Newsletter\Fieldtypes;
+namespace SchantlDev\Pigeon\Fieldtypes;
 
 use Override;
-use SchantlDev\Newsletter\Models\NewsletterList;
+use SchantlDev\Pigeon\Models\NewsletterList;
 use Statamic\Facades\Site;
 use Statamic\Fieldtypes\Checkboxes;
 

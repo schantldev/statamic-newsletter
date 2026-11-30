@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter\Http\Filters;
+namespace SchantlDev\Pigeon\Http\Filters;
 
 use Statamic\Query\Scopes\Filter;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter\Models;
+namespace SchantlDev\Pigeon\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;

@@ -1,8 +1,8 @@
 <?php
 
-namespace SchantlDev\Newsletter\Http\Controllers\CP;
+namespace SchantlDev\Pigeon\Http\Controllers\CP;
 
-use SchantlDev\Newsletter\Models\NewsletterList;
+use SchantlDev\Pigeon\Models\NewsletterList;
 use Statamic\Http\Controllers\CP\ActionController;
 
 class NewsletterListsActionController extends ActionController

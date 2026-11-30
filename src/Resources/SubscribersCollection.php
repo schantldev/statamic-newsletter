@@ -1,9 +1,9 @@
 <?php
 
-namespace SchantlDev\Newsletter\Resources;
+namespace SchantlDev\Pigeon\Resources;
 
 use Illuminate\Http\Resources\Json\ResourceCollection;
-use SchantlDev\Newsletter\Blueprints\SubscriberBlueprint;
+use SchantlDev\Pigeon\Blueprints\SubscriberBlueprint;
 use Statamic\Http\Resources\CP\Concerns\HasRequestedColumns;
 
 class SubscribersCollection extends ResourceCollection

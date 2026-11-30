@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter\Exceptions;
+namespace SchantlDev\Pigeon\Exceptions;
 
 use Exception;
 use Throwable;

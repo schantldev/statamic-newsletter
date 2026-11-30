@@ -1,5 +1,5 @@
 {
-  "name": "schantldev/statamic-newsletter",
+  "name": "schantldev/statamic-pigeon",
   "description": "Newsletter sending made easy - all within Statamic.",
   "license": "proprietary",
   "require-dev": {
@@ -12,7 +12,7 @@
   },
   "autoload": {
     "psr-4": {
-      "SchantlDev\\Newsletter\\": "src"
+      "SchantlDev\\Pigeon\\": "src"
     }
   },
   "autoload-dev": {
@@ -22,13 +22,13 @@
   },
   "extra": {
     "statamic": {
-      "name": "Newsletter",
-      "slug": "newsletter",
+      "name": "Pigeon",
+      "slug": "pigeon",
       "description": "Newsletter sending made easy - all within Statamic."
     },
     "laravel": {
       "providers": [
-        "SchantlDev\\Newsletter\\NewsletterServiceProvider"
+        "SchantlDev\\Pigeon\\NewsletterServiceProvider"
       ]
     }
   },

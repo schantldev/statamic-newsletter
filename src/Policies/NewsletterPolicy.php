@@ -1,9 +1,9 @@
 <?php
 
-namespace SchantlDev\Newsletter\Policies;
+namespace SchantlDev\Pigeon\Policies;
 
 use Illuminate\Auth\Access\HandlesAuthorization;
-use SchantlDev\Newsletter\Models\Newsletter;
+use SchantlDev\Pigeon\Models\Newsletter;
 use Statamic\Auth\User;
 
 class NewsletterPolicy

@@ -1,10 +1,9 @@
 <?php
 
-namespace SchantlDev\Newsletter\CpActions;
+namespace SchantlDev\Pigeon\CpActions;
 
 use Override;
-use SchantlDev\Newsletter\Models\Newsletter;
-use Statamic\Contracts\Entries\Entry;
+use SchantlDev\Pigeon\Models\Newsletter;
 use function Statamic\trans as __;
 
 class Duplicate extends \Statamic\Actions\Action

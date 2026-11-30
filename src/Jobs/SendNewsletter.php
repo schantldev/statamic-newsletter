@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter\Jobs;
+namespace SchantlDev\Pigeon\Jobs;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -8,9 +8,9 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Mail;
-use SchantlDev\Newsletter\Mail\Newsletter as NewsletterMailable;
-use SchantlDev\Newsletter\Models\Newsletter;
-use SchantlDev\Newsletter\Models\Subscriber;
+use SchantlDev\Pigeon\Mail\Newsletter as NewsletterMailable;
+use SchantlDev\Pigeon\Models\Newsletter;
+use SchantlDev\Pigeon\Models\Subscriber;
 
 class SendNewsletter implements ShouldQueue
 {

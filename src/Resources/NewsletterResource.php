@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter\Resources;
+namespace SchantlDev\Pigeon\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;

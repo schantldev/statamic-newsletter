@@ -1,14 +1,14 @@
 <?php
 
-namespace SchantlDev\Newsletter\Mail;
+namespace SchantlDev\Pigeon\Mail;
 
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Queue\SerializesModels;
-use SchantlDev\Newsletter\Blueprints\SettingsBlueprint;
-use SchantlDev\Newsletter\Models\Newsletter as NewsletterModel;
-use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Newsletter as Addon;
+use SchantlDev\Pigeon\Blueprints\SettingsBlueprint;
+use SchantlDev\Pigeon\Models\Newsletter as NewsletterModel;
+use SchantlDev\Pigeon\Models\Subscriber;
+use SchantlDev\Pigeon\Newsletter as Addon;
 use Statamic\Contracts\Addons\Settings;
 use Statamic\Facades\Fieldset;
 use Statamic\Facades\GlobalSet;

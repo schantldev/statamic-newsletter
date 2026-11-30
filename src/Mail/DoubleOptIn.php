@@ -1,11 +1,9 @@
 <?php
 
-namespace SchantlDev\Newsletter\Mail;
+namespace SchantlDev\Pigeon\Mail;
 
-use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Newsletter as Addon;
-use Statamic\Facades\Fieldset;
-use Statamic\Fields\Value;
+use SchantlDev\Pigeon\Models\Subscriber;
+use SchantlDev\Pigeon\Newsletter as Addon;
 use Statamic\Support\Arr;
 
 class DoubleOptIn extends NewsletterMailable

@@ -1,9 +1,8 @@
 <?php
 
-namespace SchantlDev\Newsletter\Actions;
+namespace SchantlDev\Pigeon\Actions;
 
-use Exception;
-use SchantlDev\Newsletter\Models\Subscriber;
+use SchantlDev\Pigeon\Models\Subscriber;
 
 class Unsubscribe
 {

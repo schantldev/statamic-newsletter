@@ -1,12 +1,12 @@
 <?php
 
-namespace SchantlDev\Newsletter\Actions;
+namespace SchantlDev\Pigeon\Actions;
 
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Str;
-use SchantlDev\Newsletter\Exceptions\SubscriberAlreadyExists;
-use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Newsletter;
+use SchantlDev\Pigeon\Exceptions\SubscriberAlreadyExists;
+use SchantlDev\Pigeon\Models\Subscriber;
+use SchantlDev\Pigeon\Newsletter;
 use Statamic\Facades\Site;
 
 class CreateSubscriber

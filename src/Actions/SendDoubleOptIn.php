@@ -1,10 +1,10 @@
 <?php
 
-namespace SchantlDev\Newsletter\Actions;
+namespace SchantlDev\Pigeon\Actions;
 
 use Illuminate\Support\Facades\Mail;
-use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Mail\DoubleOptIn;
+use SchantlDev\Pigeon\Models\Subscriber;
+use SchantlDev\Pigeon\Mail\DoubleOptIn;
 
 class SendDoubleOptIn
 {

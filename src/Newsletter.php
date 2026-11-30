@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter;
+namespace SchantlDev\Pigeon;
 
 
 use Statamic\Contracts\Addons\Settings;

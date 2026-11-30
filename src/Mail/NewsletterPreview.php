@@ -1,10 +1,10 @@
 <?php
 
-namespace SchantlDev\Newsletter\Mail;
+namespace SchantlDev\Pigeon\Mail;
 
 use Illuminate\Mail\Mailables\Headers;
-use SchantlDev\Newsletter\Models\Newsletter;
-use SchantlDev\Newsletter\Models\Subscriber;
+use SchantlDev\Pigeon\Models\Newsletter;
+use SchantlDev\Pigeon\Models\Subscriber;
 
 class NewsletterPreview extends NewsletterMailable
 {

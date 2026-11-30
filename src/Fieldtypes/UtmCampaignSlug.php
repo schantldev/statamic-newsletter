@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter\Fieldtypes;
+namespace SchantlDev\Pigeon\Fieldtypes;
 
 use Statamic\Fieldtypes\Slug;
 

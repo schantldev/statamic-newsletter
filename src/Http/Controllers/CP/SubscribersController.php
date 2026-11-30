@@ -1,16 +1,16 @@
 <?php
 
-namespace SchantlDev\Newsletter\Http\Controllers\CP;
+namespace SchantlDev\Pigeon\Http\Controllers\CP;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
-use SchantlDev\Newsletter\Actions\CreateSubscriber;
-use SchantlDev\Newsletter\Actions\UpdateSubscriber;
-use SchantlDev\Newsletter\Blueprints\SubscriberBlueprint;
-use SchantlDev\Newsletter\Exceptions\SubscriberAlreadyExists;
-use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Resources\SubscribersCollection;
+use SchantlDev\Pigeon\Actions\CreateSubscriber;
+use SchantlDev\Pigeon\Actions\UpdateSubscriber;
+use SchantlDev\Pigeon\Blueprints\SubscriberBlueprint;
+use SchantlDev\Pigeon\Exceptions\SubscriberAlreadyExists;
+use SchantlDev\Pigeon\Models\Subscriber;
+use SchantlDev\Pigeon\Resources\SubscribersCollection;
 use Statamic\Facades\CP\Toast;
 use Statamic\Facades\Scope;
 use Statamic\Http\Controllers\CP\CpController;

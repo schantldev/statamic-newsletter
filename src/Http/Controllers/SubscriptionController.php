@@ -1,13 +1,13 @@
 <?php
 
-namespace SchantlDev\Newsletter\Http\Controllers;
+namespace SchantlDev\Pigeon\Http\Controllers;
 
 use Exception;
 use Illuminate\Support\Facades\Log;
-use SchantlDev\Newsletter\Actions\ActivateSubscriber;
-use SchantlDev\Newsletter\Actions\Unsubscribe;
-use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Newsletter as Addon;
+use SchantlDev\Pigeon\Actions\ActivateSubscriber;
+use SchantlDev\Pigeon\Actions\Unsubscribe;
+use SchantlDev\Pigeon\Models\Subscriber;
+use SchantlDev\Pigeon\Newsletter as Addon;
 use Statamic\Exceptions\NotFoundHttpException;
 use Statamic\Facades\Entry;
 use Statamic\Facades\Site;

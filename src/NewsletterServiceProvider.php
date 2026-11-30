@@ -1,24 +1,24 @@
 <?php
 
-namespace SchantlDev\Newsletter;
+namespace SchantlDev\Pigeon;
 
 use Illuminate\Support\Facades\Route;
-use SchantlDev\Newsletter\Blueprints\SettingsBlueprint;
-use SchantlDev\Newsletter\CpActions\Delete;
-use SchantlDev\Newsletter\CpActions\Duplicate;
-use SchantlDev\Newsletter\Http\Controllers\CP\NewsletterListsActionController;
-use SchantlDev\Newsletter\Http\Controllers\CP\NewsletterListsController;
-use SchantlDev\Newsletter\Http\Controllers\CP\NewslettersActionController;
-use SchantlDev\Newsletter\Http\Controllers\CP\NewslettersController;
-use SchantlDev\Newsletter\Http\Controllers\CP\SubscribersActionController;
-use SchantlDev\Newsletter\Http\Controllers\CP\SubscribersController as SubscribersCPController;
-use SchantlDev\Newsletter\Http\Filters\ActiveSubscribersFilter;
-use SchantlDev\Newsletter\Models\Newsletter;
-use SchantlDev\Newsletter\Models\Subscriber;
-use SchantlDev\Newsletter\Models\NewsletterList;
-use SchantlDev\Newsletter\Policies\NewsletterListPolicy;
-use SchantlDev\Newsletter\Policies\NewsletterPolicy;
-use SchantlDev\Newsletter\Policies\SubscriberPolicy;
+use SchantlDev\Pigeon\Blueprints\SettingsBlueprint;
+use SchantlDev\Pigeon\CpActions\Delete;
+use SchantlDev\Pigeon\CpActions\Duplicate;
+use SchantlDev\Pigeon\Http\Controllers\CP\NewsletterListsActionController;
+use SchantlDev\Pigeon\Http\Controllers\CP\NewsletterListsController;
+use SchantlDev\Pigeon\Http\Controllers\CP\NewslettersActionController;
+use SchantlDev\Pigeon\Http\Controllers\CP\NewslettersController;
+use SchantlDev\Pigeon\Http\Controllers\CP\SubscribersActionController;
+use SchantlDev\Pigeon\Http\Controllers\CP\SubscribersController as SubscribersCPController;
+use SchantlDev\Pigeon\Http\Filters\ActiveSubscribersFilter;
+use SchantlDev\Pigeon\Models\Newsletter;
+use SchantlDev\Pigeon\Models\Subscriber;
+use SchantlDev\Pigeon\Models\NewsletterList;
+use SchantlDev\Pigeon\Policies\NewsletterListPolicy;
+use SchantlDev\Pigeon\Policies\NewsletterPolicy;
+use SchantlDev\Pigeon\Policies\SubscriberPolicy;
 use Statamic\Facades\CP\Nav;
 use Statamic\Facades\Permission;
 use Statamic\Providers\AddonServiceProvider;

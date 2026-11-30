@@ -1,14 +1,14 @@
 <?php
 
-namespace SchantlDev\Newsletter\Http\Controllers\CP;
+namespace SchantlDev\Pigeon\Http\Controllers\CP;
 
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
-use SchantlDev\Newsletter\Blueprints\ListBlueprint;
-use SchantlDev\Newsletter\Models\NewsletterList;
-use SchantlDev\Newsletter\Resources\NewsletterListsCollection;
+use SchantlDev\Pigeon\Blueprints\ListBlueprint;
+use SchantlDev\Pigeon\Models\NewsletterList;
+use SchantlDev\Pigeon\Resources\NewsletterListsCollection;
 use Statamic\Facades\CP\Toast;
 use Statamic\Facades\Scope;
 use Statamic\Http\Controllers\CP\CpController;

@@ -1,11 +1,11 @@
 <?php
 
-namespace SchantlDev\Newsletter\CpActions;
+namespace SchantlDev\Pigeon\CpActions;
 
 use Override;
-use SchantlDev\Newsletter\Models\Newsletter;
-use SchantlDev\Newsletter\Models\NewsletterList;
-use SchantlDev\Newsletter\Models\Subscriber;
+use SchantlDev\Pigeon\Models\Newsletter;
+use SchantlDev\Pigeon\Models\NewsletterList;
+use SchantlDev\Pigeon\Models\Subscriber;
 
 class Delete extends \Statamic\Actions\Delete
 {

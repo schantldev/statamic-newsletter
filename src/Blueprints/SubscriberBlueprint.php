@@ -1,6 +1,6 @@
 <?php
 
-namespace SchantlDev\Newsletter\Blueprints;
+namespace SchantlDev\Pigeon\Blueprints;
 
 use Statamic\Facades\Blueprint;
 
